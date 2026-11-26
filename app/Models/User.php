@@ -45,12 +45,12 @@ class User extends Authenticatable
 
     public function AbsensiPiket(): HasMany
     {
-        return $this->hasMany(AbsensiPiket::class, 'username', 'username');
+        return $this->hasMany(AbsensiPiket::class, 'id_user', 'id');
     }
 
     public function Peringatan(): HasMany
     {
-        return $this->hasMany(Peringatan::class, 'username', 'username');
+        return $this->hasMany(Peringatan::class, 'id_user', 'id');
     }
 
     public function room(): BelongsTo

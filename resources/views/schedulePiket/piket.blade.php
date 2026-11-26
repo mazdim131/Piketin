@@ -1,5 +1,146 @@
 @extends('layouts.app')
 
+@push('style')
+    <style>
+        .card-table { border: 1px solid silver; }
+
+        #piket-schedule-table_wrapper .dataTables_length,
+        #piket-schedule-table_wrapper .dataTables_filter {
+            margin-bottom: 14px;
+            font-size: 13.5px;
+            color: #4b5563;
+        }
+
+        #piket-schedule-table_wrapper .dataTables_filter {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        #piket-schedule-table_wrapper .dataTables_length select,
+        #piket-schedule-table_wrapper .dataTables_filter input[type="search"] {
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            padding: 5px 10px;
+            font-size: 13px;
+            color: #1f2937;
+            background-color: #ffffff;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        #piket-schedule-table_wrapper .dataTables_length select:focus,
+        #piket-schedule-table_wrapper .dataTables_filter input[type="search"]:focus {
+            border-color: #4ac36b;
+            box-shadow: 0 0 0 3px rgba(74, 195, 107, 0.18);
+        }
+
+        #piket-schedule-table_wrapper .dataTables_info {
+            margin-top: 14px;
+            font-size: 13px;
+            color: #6b7280;
+            padding-top: 0 !important;
+        }
+
+        #piket-schedule-table_wrapper .dataTables_paginate {
+            margin-top: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 6px;
+            padding-top: 0 !important;
+        }
+
+        #piket-schedule-table_wrapper .dataTables_paginate .paginate_button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 10px;
+            margin: 0 !important;
+            border: 1px solid #e5e7eb !important;
+            border-radius: 8px !important;
+            background: #ffffff !important;
+            color: #374151 !important;
+            font-size: 13px;
+            text-decoration: none !important;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        #piket-schedule-table_wrapper .dataTables_paginate .paginate_button:hover:not(.disabled) {
+            border-color: #4ac36b !important;
+            color: #1f2937 !important;
+            background: #eefbf2 !important;
+        }
+
+        #piket-schedule-table_wrapper .dataTables_paginate .paginate_button.current,
+        #piket-schedule-table_wrapper .dataTables_paginate .paginate_button.current:hover {
+            background: #4ac36b !important;
+            border-color: #4ac36b !important;
+            color: #ffffff !important;
+            font-weight: 600;
+        }
+
+        #piket-schedule-table_wrapper .dataTables_paginate .paginate_button.disabled {
+            opacity: 0.45;
+            cursor: not-allowed !important;
+        }
+
+        #piket-schedule-table.dataTable {
+            width: 100% !important;
+            margin: 0 !important;
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        #piket-schedule-table.dataTable thead th {
+            background-color: #4ac36b;
+            color: #ffffff;
+            font-weight: 600;
+            font-size: 13.5px;
+            padding: 14px 20px;
+            border: none !important;
+            text-align: left;
+        }
+
+        #piket-schedule-table.dataTable thead th:first-child {
+            border-top-left-radius: 12px;
+            text-align: center;
+            width: 70px;
+        }
+
+        #piket-schedule-table.dataTable thead th:last-child {
+            border-top-right-radius: 12px;
+        }
+
+        #piket-schedule-table.dataTable tbody td {
+            padding: 14px 20px;
+            font-size: 13.5px;
+            color: #374151;
+            border-top: 1px solid #f1f5f9;
+            border-bottom: none !important;
+            vertical-align: middle;
+        }
+
+        #piket-schedule-table.dataTable tbody td:first-child {
+            text-align: center;
+            font-weight: 700;
+            color: #1f2937;
+        }
+
+        #piket-schedule-table.dataTable tbody tr:nth-child(even) td {
+            background-color: #f4f5f7;
+        }
+
+        #piket-schedule-table.dataTable tbody tr:nth-child(odd) td {
+            background-color: #ffffff;
+        }
+    </style>
+@endpush
+
 @section('content')
     <div class="container mt-5">
         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -29,7 +170,7 @@
 
         <div class="piket-table-card">
             <div class="card-body">
-                <table class="table w-100" id="piket-schedule-table">
+                <table id="piket-schedule-table">
                     <thead>
                         <tr>
                             <th style="width: 5%">No</th>

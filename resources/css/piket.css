@@ -134,29 +134,6 @@
     color: #ffffff;
 }
 
-.btn-logout {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    border: none;
-    border-radius: 999px;
-    background: #ec4899;
-    color: #ffffff;
-    padding: 10px 20px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.15s ease, transform 0.15s ease;
-}
-
-.btn-logout:hover {
-    background: #db2777;
-}
-
-.btn-logout:active {
-    transform: scale(0.98);
-}
-
 .btn-logout i {
     font-size: 15px;
 }
@@ -194,7 +171,7 @@
 }
 
 .piketin-mobile-menu.show {
-    display: flex;
+    display: flex !important;
 }
 
 .piketin-mobile-link {
@@ -242,7 +219,7 @@
     }
 
     .piketin-mobile-menu.show {
-        display: flex;
+        display: flex !important;
     }
 }
 

@@ -44,7 +44,7 @@
                         <div class="col-7 d-flex flex-column justify-content-between h-100">
                             <div>
                                 <h2 class="fw-bold mb-0" style="max-width: 170px">Hadir Piket</h2>
-                                <div class="display-1 fw-bold my-2" style="font-size: 5rem;">4</div>
+                                <div class="display-1 fw-bold my-2" style="font-size: 5rem;">{{ $totalAbsensi ?? 0 }}</div>
                             </div>
                             <p class="small opacity-75 mb-0">Total siswa hadir piket hari ini</p>
                         </div>
@@ -69,7 +69,8 @@
                         <div class="col-7 d-flex flex-column justify-content-between h-100">
                             <div>
                                 <h2 class="fw-bold text-dark mb-0">Tidak Hadir Piket</h2>
-                                <div class="display-1 fw-bold my-2 text-dark" style="font-size: 5rem;">2</div>
+                                <div class="display-1 fw-bold my-2 text-dark" style="font-size: 5rem;">
+                                    {{ $totalHadir ?? 0 }}</div>
                             </div>
                             <p class="small text-muted mb-0">Total siswa tidak hadir piket hari ini</p>
                         </div>
@@ -89,147 +90,82 @@
         </div>
 
         <!-- Section 2: Kondisi Keuangan -->
-        <div class="mb-4">
-            <h3 class="fw-bold text-dark mb-3">Kondisi Keuangan</h3>
+        <div class="mb-4 mt-5">
             <div class="row g-3">
+                <h3 class="fw-bold text-dark mb-3">Kas Rayon</h3>
 
-                @if (Auth::check() && Auth::user()->role == 'admin')
-                    <!-- Card 1: Uang Kas Terkumpul -->
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
-                                    style="width: 48px; height: 48px; background-color: #039855;">
-                                    <i class="bi bi-wallet2 fs-4"></i>
+                <!-- Card 1: Uang Kas Terkumpul -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
+                                style="width: 48px; height: 48px; background-color: #039855;">
+                                <i class="bi bi-wallet2 fs-4"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-dark fs-5">+Rp {{ number_format($totalMasuk, 0, ',', '.') }}
                                 </div>
-                                <div>
-                                    <div class="fw-bold text-dark fs-5">Rp. 200.000</div>
-                                    <small class="text-muted">Pemasukkan Uang</small>
-                                </div>
+                                <small class="text-muted">Pemasukkan Uang</small>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Card 2: Uang Kas Dikeluarkan -->
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
-                                    style="width: 48px; height: 48px; background-color: #E53E3E;">
-                                    <i class="bi bi-credit-card-2-front fs-4"></i>
+                <!-- Card 2: Uang Kas Dikeluarkan -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
+                                style="width: 48px; height: 48px; background-color: #E53E3E;">
+                                <i class="bi bi-credit-card-2-front fs-4"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-dark fs-5">- Rp. {{ number_format($totalKeluar, 0, ',', '.') }}
                                 </div>
-                                <div>
-                                    <div class="fw-bold text-dark fs-5">- Rp. 2.000</div>
-                                    <small class="text-muted">Pengeluaran Uang</small>
-                                </div>
+                                <small class="text-muted">Pengeluaran Uang</small>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Card 3: Siswa Iuran Kas -->
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
-                                    style="width: 48px; height: 48px; background-color: #039855;">
-                                    <i class="bi bi-people-fill fs-4"></i>
-                                </div>
-                                <div>
-                                    <div class="fw-bold text-dark fs-5">23+</div>
-                                    <small class="text-muted">Siswa iuran kas</small>
-                                </div>
+                <!-- Card 3: Siswa Iuran Kas -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
+                                style="width: 48px; height: 48px; background-color: #039855;">
+                                <i class="bi bi-people-fill fs-4"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-dark fs-5">{{ $siswa->count() }}</div>
+                                <small class="text-muted">Siswa iuran kas</small>
                             </div>
                         </div>
                     </div>
+                </div>
 
-                    <!-- Card 4: Siswa Belum Iuran -->
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
-                                    style="width: 48px; height: 48px; background-color: #E53E3E;">
-                                    <i class="bi bi-person-exclamation fs-4"></i>
-                                </div>
-                                <div>
-                                    <div class="fw-bold text-dark fs-5">6</div>
-                                    <small class="text-muted">Siswa belum iuran</small>
-                                </div>
+                <!-- Card 4: Siswa Belum Iuran -->
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
+                                style="width: 48px; height: 48px; background-color: #E53E3E;">
+                                <i class="bi bi-person-exclamation fs-4"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-dark fs-5">{{ $siswaBelumBayar }}</div>
+                                <small class="text-muted">Siswa belum iuran</small>
                             </div>
                         </div>
                     </div>
-                @else
-                    <!-- Card 1: Uang Kas Terkumpul -->
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
-                                    style="width: 48px; height: 48px; background-color: #039855;">
-                                    <i class="bi bi-wallet2 fs-4"></i>
-                                </div>
-                                <div>
-                                    <div class="fw-bold text-dark fs-5">Rp. 200.000</div>
-                                    <small class="text-muted">Uang kas terkumpul</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 2: Uang Kas Dikeluarkan -->
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
-                                    style="width: 48px; height: 48px; background-color: #E53E3E;">
-                                    <i class="bi bi-credit-card-2-front fs-4"></i>
-                                </div>
-                                <div>
-                                    <div class="fw-bold text-dark fs-5">- Rp. 2.000</div>
-                                    <small class="text-muted">Uang kas Dikeluarkan</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 3: Siswa Iuran Kas -->
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
-                                    style="width: 48px; height: 48px; background-color: #039855;">
-                                    <i class="bi bi-people-fill fs-4"></i>
-                                </div>
-                                <div>
-                                    <div class="fw-bold text-dark fs-5">23+</div>
-                                    <small class="text-muted">Siswa iuran kas</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Card 4: Siswa Belum Iuran -->
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
-                                    style="width: 48px; height: 48px; background-color: #E53E3E;">
-                                    <i class="bi bi-person-exclamation fs-4"></i>
-                                </div>
-                                <div>
-                                    <div class="fw-bold text-dark fs-5">6</div>
-                                    <small class="text-muted">Siswa belum iuran</small>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                @endif
-
+                </div>
             </div>
         </div>
 
         <!-- Section 3: Fitur Lainnya -->
-        <div class="mb-4">
+        <div class="mb-4 mt-5">
             <h3 class="fw-bold text-dark mb-3">Fitur Lainnya</h3>
-            <div class="row g-4">
+            <div class="row g-4 mt-2">
                 @if (Auth::check() && Auth::user()->role == 'admin')
                     <!-- Fitur 1: Pendataan -->
                     <div class="col-12 col-sm-6 col-lg-3">
@@ -243,7 +179,7 @@
                                     <div class="d-flex align-items-end justify-content-between mt-4">
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
-                                        <a href="#"
+                                        <a href="{{ route('schedulePiket.piket') }}"
                                             class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
                                             <i class="bi bi-exclamation-lg fs-4"></i>
@@ -257,16 +193,16 @@
                     <!-- Fitur 2: Konfirmasi -->
                     <div class="col-12 col-sm-6 col-lg-3">
                         <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 position-relative">
-                            <a href="{{ route('confirmation') }}" class="text-decoration-none">
+                            <a href="{{ route('piketLog') }}" class="text-decoration-none">
                                 <div class="card-body p-0 d-flex flex-column justify-content-between h-100">
                                     <div>
-                                        <h4 class="fw-bold text-dark mb-1">Konfirmasi</h4>
-                                        <p class="text-muted small">Konfirmasi setiap kehadiran piket kelas</p>
+                                        <h4 class="fw-bold text-dark mb-1">Riwayat Piket</h4>
+                                        <p class="text-muted small">Rekap data riwayat piket semua siswa</p>
                                     </div>
                                     <div class="d-flex align-items-end justify-content-between mt-4">
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
-                                        <a href="#"
+                                        <a href="{{ route('piketLog') }}"
                                             class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
                                             <i class="bi bi-people-fill fs-5"></i>
@@ -289,7 +225,7 @@
                                     <div class="d-flex align-items-end justify-content-between mt-4">
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
-                                        <a href="#"
+                                        <a href="{{ route('kas') }}"
                                             class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
                                             <i class="bi bi-hourglass-split fs-5"></i>
@@ -312,7 +248,7 @@
                                     <div class="d-flex align-items-end justify-content-between mt-4">
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
-                                        <a href="#"
+                                        <a href="{{ route('historyKas') }}"
                                             class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
                                             <i class="bi bi-calendar-event fs-5"></i>
@@ -335,7 +271,7 @@
                                     <div class="d-flex align-items-end justify-content-between mt-4">
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
-                                        <a href="#"
+                                        <a href="{{ route('warningLog') }}"
                                             class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
                                             <i class="bi bi-exclamation-lg fs-4"></i>
@@ -349,7 +285,7 @@
                     <!-- Fitur 2: Bayar Kas -->
                     <div class="col-12 col-sm-6 col-lg-3">
                         <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 position-relative">
-                            <a href="{{ route('payKas') }}" class="text-decoration-none">
+                            <a href="{{ route('kas') }}" class="text-decoration-none">
                                 <div class="card-body p-0 d-flex flex-column justify-content-between h-100">
                                     <div>
                                         <h4 class="fw-bold text-dark mb-1">Bayar Kas</h4>
@@ -358,7 +294,7 @@
                                     <div class="d-flex align-items-end justify-content-between mt-4">
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
-                                        <a href="#"
+                                        <a href="{{ route('kas') }}"
                                             class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
                                             <i class="bi bi-people-fill fs-5"></i>
@@ -381,7 +317,7 @@
                                     <div class="d-flex align-items-end justify-content-between mt-4">
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
-                                        <a href="#"
+                                        <a href="{{ route('piketLog') }}"
                                             class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
                                             <i class="bi bi-hourglass-split fs-5"></i>
@@ -404,7 +340,7 @@
                                     <div class="d-flex align-items-end justify-content-between mt-4">
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
-                                        <a href="#"
+                                        <a href="{{ route('piketSchedule.index') }}"
                                             class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
                                             <i class="bi bi-calendar-event fs-5"></i>
@@ -488,7 +424,7 @@
         </div>
     </div>
 
-    {{-- modal tidak hadir piket --}}
+    {{-- modal konfirmasi kehadiran --}}
     <div class="modal fade" id="modalTidakHadir" tabindex="-1" aria-labelledby="modalTidakHadirLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered modal-lg" style="max-width: 520px;">

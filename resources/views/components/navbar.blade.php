@@ -45,7 +45,7 @@
             @if (Auth::check())
                 <form action="{{ route('logout') }}" method="POST" class="d-inline">
                     @csrf
-                    <button type="submit" class="btn-logout">
+                    <button type="submit" class="btn btn-danger btn-lg rounded-4">
                         <i class="bi bi-box-arrow-right"></i>
                         <span>Log out</span>
                     </button>
@@ -56,16 +56,15 @@
             @endif
         </div>
 
-        <button class="piketin-hamburger" type="button" data-bs-toggle="collapse"
-            data-bs-target="#piketinMobileMenu" aria-controls="piketinMobileMenu"
-            aria-expanded="false" aria-label="Toggle navigation">
+        <button class="piketin-hamburger" type="button" id="piketinHamburger"
+            aria-controls="piketinMobileMenu" aria-expanded="false" aria-label="Toggle navigation">
             <span></span>
             <span></span>
             <span></span>
         </button>
     </div>
 
-    <div class="piketin-mobile-menu collapse" id="piketinMobileMenu">
+    <div class="piketin-mobile-menu" id="piketinMobileMenu">
         <a href="{{ route('home') }}" class="piketin-mobile-link">Beranda</a>
         <a href="{{ route('about') }}" class="piketin-mobile-link">Tentang</a>
         <a href="{{ route('piketSchedule.index') }}" class="piketin-mobile-link">Jadwal</a>
@@ -86,4 +85,23 @@
         @endif
     </div>
     </div>
+    <script>
+        (function () {
+            var btn = document.getElementById('piketinHamburger');
+            var menu = document.getElementById('piketinMobileMenu');
+            if (!btn || !menu) return;
+            btn.addEventListener('click', function (e) {
+                e.preventDefault();
+                menu.classList.toggle('show');
+                btn.setAttribute('aria-expanded', menu.classList.contains('show') ? 'true' : 'false');
+            });
+            // close on link click
+            menu.querySelectorAll('a, button').forEach(function (el) {
+                el.addEventListener('click', function () {
+                    menu.classList.remove('show');
+                    btn.setAttribute('aria-expanded', 'false');
+                });
+            });
+        })();
+    </script>
 </nav>
