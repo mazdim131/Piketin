@@ -168,7 +168,7 @@
             </div>
         @endif
 
-        <div class="piket-table-card">
+        <div class="piket-table-card mb-5">
             <div class="card-body">
                 <table id="piket-schedule-table">
                     <thead>
@@ -240,7 +240,7 @@
                             @enderror
                         </div>
                     </div>
-                    
+
                     <div class="d-flex justify-content-center ms-auto gap-4">
                         <div class="col-5">
                             <button type="button" class="btn btn-danger w-100" data-bs-dismiss="modal">Batal</button>
@@ -323,7 +323,9 @@
                     emptyTable: "Belum ada data jadwal piket",
                     zeroRecords: "Data tidak ditemukan"
                 },
-                columns: [{
+                columns:
+                [
+                    {
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',
                         orderable: false,
@@ -344,9 +346,10 @@
                         name: 'day',
                         orderable: false,
                         searchable: false
-                    }
+                    },
+
                     @if (Auth::check() && Auth::user()->role == 'admin')
-                        , {
+                        {
                             data: 'action',
                             name: 'action',
                             orderable: false,

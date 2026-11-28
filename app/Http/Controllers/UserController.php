@@ -4,15 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Exports\PiketLogExport;
 use App\Models\AbsensiPiket;
-use App\Models\Peringatan;
 use App\Models\RiwayatPiket;
 use App\Models\Room;
 use App\Models\TotalKas;
 use App\Models\TransaksiKasKeluar;
 use App\Models\TransaksiKasMasuk;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
@@ -117,12 +116,12 @@ class UserController extends Controller
             return back()->with('error', 'Anda harus login terlebih dahulu!');
         }
 
-        $today = now()->startOfDay();
-        $existing = AbsensiPiket::where('id_user', $user->id)
-            ->whereDate('created_at', $today)
+        $waktu = now()->startOfDay();
+        $statusAbsen = AbsensiPiket::where('id_user', $user->id)
+            ->whereDate('created_at', $waktu)
             ->first();
 
-        if ($existing) {
+        if ($statusAbsen) {
             return back()->with('error', 'Anda sudah absen piket hari ini!');
         }
 
@@ -130,7 +129,7 @@ class UserController extends Controller
             return back()->with('error', 'Password yang anda masukkan tidak dikenali!');
         }
 
-        $status = $request->has('checkPiket') ? 'Hadir' : 'Menunggu Konfirmasi';
+        $status = $request->has('checkPiket') ? 'Hadir' : 'Menunggu konfirmasi';
 
         $absensi = AbsensiPiket::create([
             'id_user' => $user->id,
@@ -139,7 +138,7 @@ class UserController extends Controller
 
         RiwayatPiket::create([
             'id_absensi_piket' => $absensi->id,
-            'status_kehadiran' => 'hadir',
+            'status_kehadiran' => $status === 'Hadir' ? 'hadir' : 'tanpa_keterangan',
             'tanggal_kehadiran' => now(),
         ]);
 
@@ -154,7 +153,7 @@ class UserController extends Controller
     public function home()
     {
         $absensiHadir = AbsensiPiket::where('status', 'Hadir')->get();
-        $absensiPending = AbsensiPiket::where('status', 'Menunggu Konfirmasi')->get();
+        $absensiPending = AbsensiPiket::where('status', 'Menunggu konfirmasi')->get();
 
         $hadir = $absensiHadir->map(function ($item) {
             return [
@@ -180,15 +179,37 @@ class UserController extends Controller
             ->orderBy('username')
             ->get();
 
-        $totalMasuk = (float) TransaksiKasMasuk::sum('nominal_masuk');
-        $totalKeluar = (float) TransaksiKasKeluar::sum('nominal_keluar');
+        if (Auth::user()?->role === 'siswa') {
+            $totalMasuk = (float) TransaksiKasMasuk::where('id_user', Auth::id())->sum('nominal_masuk');
+            $totalKeluar = (float) TransaksiKasKeluar::where('id_user', Auth::id())->sum('nominal_keluar');
+        } else {
+            $totalMasuk = (float) TransaksiKasMasuk::sum('nominal_masuk');
+            $totalKeluar = (float) TransaksiKasKeluar::sum('nominal_keluar');
+        }
 
         $totalSiswa = $siswa->count();
         $siswaSudahBayar = TransaksiKasMasuk::whereIn('id_user', $siswa->pluck('id'))
-            ->where('created_at', '>=', now()->subDays(7))
+            ->where('created_at', '>=', now()->startOfWeek(Carbon::MONDAY))
             ->distinct('id_user')
             ->count('id_user');
         $siswaBelumBayar = max(0, $totalSiswa - $siswaSudahBayar);
+
+        $siswaIds = $siswa->pluck('id');
+
+        $hadirToday = AbsensiPiket::whereIn('id_user', $siswaIds)
+            ->where('status', 'Hadir')
+            ->whereDate('created_at', now()->toDateString())
+            ->distinct('id_user')
+            ->count('id_user');
+
+        $pendingToday = AbsensiPiket::whereIn('id_user', $siswaIds)
+            ->where('status', 'Menunggu konfirmasi')
+            ->whereDate('created_at', now()->toDateString())
+            ->distinct('id_user')
+            ->count('id_user');
+
+        $totalAbsensi = $hadirToday;
+        $totalHadir = max(0, $totalSiswa - $hadirToday - $pendingToday);
 
         return view('home', [
             'hadir' => $hadir,
@@ -196,7 +217,11 @@ class UserController extends Controller
             'siswa' => $siswa,
             'totalMasuk' => $totalMasuk,
             'totalKeluar' => $totalKeluar,
+            'siswaSudahBayar' => $siswaSudahBayar,
             'siswaBelumBayar' => $siswaBelumBayar,
+            'totalAbsensi' => $totalAbsensi,
+            'totalHadir' => $totalHadir,
+            'siswaSudahBayar' => $siswaSudahBayar,
         ]);
     }
 
@@ -251,32 +276,36 @@ class UserController extends Controller
             ->make(true);
     }
 
-    public function confirmation()
-    {
-        $pending = AbsensiPiket::where('status', 'Menunggu Konfirmasi')
-            ->with(['user', 'user.JadwalPiket'])
-            ->get();
-
-        return view('home', [
-            'pending' => $pending,
-        ]);
-    }
-
     public function confirmAttendance(string $id)
     {
         $absensi = AbsensiPiket::findOrFail($id);
-
-        // abort_unless($absensi->status === 'Menunggu Konfirmasi', 403);
 
         $absensi->update(['status' => 'Hadir']);
 
         RiwayatPiket::create([
             'id_absensi_piket' => $absensi->id,
-            'status_kehadiran' => 'Menunggu Konfirmasi',
+            'status_kehadiran' => 'hadir',
             'tanggal_kehadiran' => now(),
         ]);
 
-        return back()->with('success', 'Absensi berhasil dikonfirmasi.');
+        return back()->with('success', 'Absensi berhasil dikonfirmasi hadir.');
+    }
+
+    public function markAbsent(string $id)
+    {
+        abort_unless(Auth::check() && Auth::user()->role === 'admin', 403);
+
+        $absensi = AbsensiPiket::findOrFail($id);
+
+        $absensi->update(['status' => 'Tidak Hadir']);
+
+        RiwayatPiket::create([
+            'id_absensi_piket' => $absensi->id,
+            'status_kehadiran' => 'alpa',
+            'tanggal_kehadiran' => now(),
+        ]);
+
+        return back()->with('success', 'Absensi ditandai tidak hadir.');
     }
 
     public function createExcel()
@@ -297,101 +326,23 @@ class UserController extends Controller
             ->get();
 
         $totalKas = (float) (TotalKas::latest('id')->value('jumlah_total_kas') ?? 0);
-        $totalMasuk = (float) TransaksiKasMasuk::sum('nominal_masuk');
-        $totalKeluar = (float) TransaksiKasKeluar::sum('nominal_keluar');
+
+        if (Auth::user()?->role === 'siswa') {
+            $totalMasuk = (float) TransaksiKasMasuk::where('id_user', Auth::id())->sum('nominal_masuk');
+            $totalKeluar = (float) TransaksiKasKeluar::where('id_user', Auth::id())->sum('nominal_keluar');
+        } else {
+            $totalMasuk = (float) TransaksiKasMasuk::sum('nominal_masuk');
+            $totalKeluar = (float) TransaksiKasKeluar::sum('nominal_keluar');
+        }
 
         $totalSiswa = $siswa->count();
         $siswaSudahBayar = TransaksiKasMasuk::whereIn('id_user', $siswa->pluck('id'))
-            ->where('created_at', '>=', now()->subDays(7))
+            ->where('created_at', '>=', now()->startOfWeek(Carbon::MONDAY))
             ->distinct('id_user')
             ->count('id_user');
         $siswaBelumBayar = max(0, $totalSiswa - $siswaSudahBayar);
 
         return view('kas', compact('siswa', 'totalKas', 'totalMasuk', 'totalKeluar', 'totalSiswa', 'siswaSudahBayar', 'siswaBelumBayar'));
-    }
-
-    public function historyKas()
-    {
-        return view('historyKas');
-    }
-
-    public function warningLog(Request $request)
-    {
-        $isAdmin = Auth::check() && Auth::user()->role === 'admin';
-        $roomId = Auth::user()?->room_id;
-
-        if ($request->ajax()) {
-            $query = Peringatan::with(['user', 'jadwalPiket'])
-                ->orderBy('periode_minggu', 'desc')
-                ->orderBy('id', 'desc');
-
-            if (! $isAdmin) {
-                $query->where('id_user', Auth::id());
-            } elseif ($roomId) {
-                $query->whereHas('user', fn ($q) => $q->where('room_id', $roomId));
-            }
-
-            if ($request->filled('status')) {
-                $query->where('status_peringatan', $request->status);
-            }
-
-            return DataTables::eloquent($query)
-                ->addIndexColumn()
-                ->addColumn('username', fn ($row) => $row->user->username ?? '-')
-                ->addColumn('jadwal', fn ($row) => ($row->jadwalPiket?->day ?? '-').' / '.($row->jadwalPiket?->jobdesk ?? '-'))
-                ->addColumn('periode', fn ($row) => $row->periode_minggu ? $row->periode_minggu->format('d-m-Y') : ($row->tanggal_peringatan?->format('d-m-Y') ?? '-'))
-                ->addColumn('status', fn ($row) => $row->status_peringatan)
-                ->addColumn('action', function ($row) {
-                    if ($row->status_peringatan === 'belum_dibaca') {
-                        return '<form action="'.route('warning.read', $row->id).'" method="POST" class="d-inline">
-                            '.csrf_field().method_field('PATCH').'
-                            <button type="submit" class="btn btn-sm btn-success">Tandai Dibaca</button>
-                        </form>';
-                    }
-
-                    return '<span class="badge bg-secondary">Dibaca</span>';
-                })
-                ->rawColumns(['action'])
-                ->toJson();
-        }
-
-        $baseQuery = Peringatan::query();
-        if (! $isAdmin) {
-            $baseQuery->where('id_user', Auth::id());
-        } elseif ($roomId) {
-            $baseQuery->whereHas('user', fn ($q) => $q->where('room_id', $roomId));
-        }
-
-        $total = (clone $baseQuery)->count();
-        $belumDibaca = (clone $baseQuery)->where('status_peringatan', 'belum_dibaca')->count();
-        $sudahDibaca = (clone $baseQuery)->where('status_peringatan', 'dibaca')->count();
-
-        return view('warningLog', compact('total', 'belumDibaca', 'sudahDibaca', 'isAdmin'));
-    }
-
-    public function readWarning(int $id)
-    {
-        $peringatan = Peringatan::findOrFail($id);
-
-        // siswa hanya boleh menandai miliknya
-        if (Auth::user()->role !== 'admin' && $peringatan->id_user !== Auth::id()) {
-            abort(403);
-        }
-
-        $peringatan->update(['status_peringatan' => 'dibaca']);
-
-        return back()->with('success', 'Peringatan ditandai sudah dibaca.');
-    }
-
-    public function evaluateWarnings()
-    {
-        abort_unless(Auth::check() && Auth::user()->role === 'admin', 403);
-
-        Artisan::call('piket:evaluate-warnings', [
-            '--room' => Auth::user()?->room_id,
-        ]);
-
-        return back()->with('success', 'Evaluasi peringatan mingguan selesai dijalankan.');
     }
 
     public function payKas()

@@ -19,6 +19,7 @@ class IsLoggedIn
         if (Auth::check()) {
             return $next($request);
         }
+
         return redirect()->route('login')->with('error', 'Silahkan login terlebih dahulu');
     }
 }

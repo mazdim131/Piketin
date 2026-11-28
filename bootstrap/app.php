@@ -18,7 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'IsLoggedIn' => IsLoggedIn::class,
             'IsGuest' => IsGuest::class,
-            'IsAdmin' => IsAdmin::class
+            'IsAdmin' => IsAdmin::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

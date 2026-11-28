@@ -137,7 +137,7 @@
                                 <i class="bi bi-people-fill fs-4"></i>
                             </div>
                             <div>
-                                <div class="fw-bold text-dark fs-5">{{ $siswa->count() }}</div>
+                                <div class="fw-bold text-dark fs-5">{{ $siswaSudahBayar ?? 0 }}</div>
                                 <small class="text-muted">Siswa iuran kas</small>
                             </div>
                         </div>
@@ -239,16 +239,16 @@
                     <!-- Fitur 4: Riwayat Kas -->
                     <div class="col-12 col-sm-6 col-lg-3">
                         <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 position-relative">
-                            <a href="{{ route('historyKas') }}" class="text-decoration-none">
+                            <a href="{{ route('warningLog') }}" class="text-decoration-none">
                                 <div class="card-body p-0 d-flex flex-column justify-content-between h-100">
                                     <div>
-                                        <h4 class="fw-bold text-dark mb-1">Riwayat Kas</h4>
-                                        <p class="text-muted small">Pantau setiap riwayat pemasukan dan pengeluaran kas</p>
+                                        <h4 class="fw-bold text-dark mb-1">Peringatan</h4>
+                                        <p class="text-muted small">Pantau setiap riwayat ketidakhadiran piket siswa</p>
                                     </div>
                                     <div class="d-flex align-items-end justify-content-between mt-4">
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
-                                        <a href="{{ route('historyKas') }}"
+                                        <a href="{{ route('warningLog') }}"
                                             class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
                                             <i class="bi bi-calendar-event fs-5"></i>
@@ -374,7 +374,9 @@
                     <div class="d-flex align-items-center gap-3 mb-4">
                         <div class="d-flex align-items-center justify-content-center bg-secondary-subtle rounded-circle flex-shrink-0"
                             style="width: 70px; height: 70px;">
-                            <i class="bi bi-person-fill text-dark" style="font-size: 2.5rem;"></i>
+                            <b>
+                                <h1 style="font-size: 40px">{{ strtoupper(substr(Auth::user()->username ?? '', 0, 1)) }}</h1>
+                            </b>
                         </div>
                         <div>
                             <h4 class="fw-bold text-dark mb-1" style="font-size: 1.5rem; letter-spacing: -0.3px;">
@@ -454,16 +456,19 @@
 
                                     <div class="ms-auto">
                                         @if (Auth::check() && Auth::user()->role == 'admin')
-                                            <form action="{{ route('attendance.confirm', $item['id']) }}" method="POST">
+                                            <form action="{{ route('attendance.confirm', $item['id']) }}" method="POST"
+                                                class="d-inline">
                                                 @csrf
-
-                                                <button type="submit" class="btn btn-success btn-sm">
-                                                    <i class="bi bi-check-lg me-1">Konfirmasi</i>
-                                                </button>
+                                                <button type="submit" class="btn btn-success btn-sm">Hadir</button>
+                                            </form>
+                                            <form action="{{ route('attendance.absent', $item['id']) }}" method="POST"
+                                                class="d-inline">
+                                                @csrf
+                                                <button type="submit" class="btn btn-danger btn-sm">Tidak Hadir</button>
                                             </form>
                                         @else
-                                            <button type="button" class="btn btn-danger btn-sm">Belum
-                                                Mengerjakan</button>
+                                            <button type="button" class="btn btn-secondary btn-sm">Menunggu
+                                                Konfirmasi</button>
                                         @endif
                                     </div>
                                 </div>

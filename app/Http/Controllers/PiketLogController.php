@@ -55,8 +55,6 @@ class PiketLogController extends Controller
                 ->where('id_user', $userId)->count();
         }
 
-        $persenPiket = $totalAbsensi > 0 ? round(($totalHadir / $totalAbsensi) * 100) : 0;
-
         $pending = $isAdmin
             ? AbsensiPiket::where('status', 'Menunggu Konfirmasi')->count()
             : AbsensiPiket::where('status', 'Menunggu Konfirmasi')->where('id_user', $userId)->count();
@@ -65,7 +63,6 @@ class PiketLogController extends Controller
             'totalPiket' => $totalAbsensi,
             'totalHadir' => $totalHadir,
             'pending' => $pending,
-            'persenPiket' => $persenPiket,
         ]);
     }
 }

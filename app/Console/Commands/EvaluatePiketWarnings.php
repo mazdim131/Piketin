@@ -12,17 +12,24 @@ class EvaluatePiketWarnings extends Command
 {
     protected $signature = 'piket:evaluate-warnings {--room= : Batasi evaluasi pada room tertentu}';
 
-    protected $description = 'Buat peringatan bagi siswa yang tidak memiliki absensi piket sama sekali pada minggu lalu.';
+    protected $description = 'Buat peringatan bagi siswa yang tidak hadir piket pada hari jadwalnya di minggu lalu.';
 
     public function handle(): int
     {
-        $currentWeekMonday = Carbon::now()->startOfWeek(Carbon::MONDAY);
-        $previousMonday = $currentWeekMonday->copy()->subWeek();
-        $previousFriday = $previousMonday->copy()->addDays(4);
+        $dayOffsets = [
+            'Senin' => 0,
+            'Selasa' => 1,
+            'Rabu' => 2,
+            'Kamis' => 3,
+            'Jumat' => 4,
+        ];
+
+        $previousMonday = Carbon::now()->startOfWeek(Carbon::MONDAY)->subWeek();
 
         $room = $this->option('room');
 
         $siswa = User::query()
+            ->with('JadwalPiket')
             ->where('role', 'siswa')
             ->whereNotNull('id_jadwal_piket')
             ->when($room, fn ($q) => $q->where('room_id', $room))
@@ -32,21 +39,29 @@ class EvaluatePiketWarnings extends Command
         $skipped = 0;
 
         foreach ($siswa as $user) {
-            $hasAbsensi = AbsensiPiket::where('id_user', $user->id)
-                ->whereBetween('created_at', [
-                    $previousMonday->copy()->startOfDay(),
-                    $previousFriday->copy()->endOfDay(),
-                ])
+            $day = $user->JadwalPiket?->day;
+
+            if (! isset($dayOffsets[$day])) {
+                $skipped++;
+
+                continue;
+            }
+
+            $targetDate = $previousMonday->copy()->addDays($dayOffsets[$day]);
+
+            $hasHadir = AbsensiPiket::where('id_user', $user->id)
+                ->where('status', 'Hadir')
+                ->whereDate('created_at', $targetDate->toDateString())
                 ->exists();
 
-            if ($hasAbsensi) {
+            if ($hasHadir) {
                 $skipped++;
 
                 continue;
             }
 
             $exists = Peringatan::where('id_user', $user->id)
-                ->where('periode_minggu', $previousMonday->toDateString())
+                ->whereDate('periode_minggu', $previousMonday->toDateString())
                 ->exists();
 
             if ($exists) {
@@ -58,8 +73,8 @@ class EvaluatePiketWarnings extends Command
             Peringatan::create([
                 'id_user' => $user->id,
                 'id_jadwal_piket' => $user->id_jadwal_piket,
-                'status_peringatan' => 'belum_dibaca',
-                'tanggal_peringatan' => $previousFriday->copy()->endOfDay(),
+                'status_peringatan' => 'Belum Lunas',
+                'tanggal_peringatan' => $targetDate->copy()->endOfDay(),
                 'periode_minggu' => $previousMonday->toDateString(),
             ]);
 

@@ -273,14 +273,18 @@
         <div class="d-flex gap-4">
             <div class="piket-stat-card">
                 <div class="piket-stat-header">
-                    <div class="piket-stat-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 11l3 3L22 4"></path>
-                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    <div class="piket-stat-icon bg-primary" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                            class="bi bi-clipboard-fill" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd"
+                                d="M10 1.5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5zm-5 0A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5v1A1.5 1.5 0 0 1 9.5 4h-3A1.5 1.5 0 0 1 5 2.5zm-2 0h1v1A2.5 2.5 0 0 0 6.5 5h3A2.5 2.5 0 0 0 12 2.5v-1h1a2 2 0 0 1 2 2V14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3.5a2 2 0 0 1 2-2" />
                         </svg>
                     </div>
-                    <h3 class="piket-stat-title">Total Piket Dikerjakan</h3>
+                    @if (Auth::check() && Auth::user()->role == 'admin')
+                        <h3 class="piket-stat-title">Total Piket</h3>
+                    @else
+                        <h3 class="piket-stat-title">Total Piket Dikerjakan</h3>
+                    @endif
                 </div>
 
                 <div class="piket-stat-body">
@@ -296,14 +300,18 @@
 
             <div class="piket-stat-card">
                 <div class="piket-stat-header">
-                    <div class="piket-stat-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 11l3 3L22 4"></path>
-                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                    <div class="piket-stat-icon bg-success" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                            class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                            <path
+                                d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
                         </svg>
                     </div>
-                    <h3 class="piket-stat-title">Status Hadir</h3>
+                    @if (Auth::check() && Auth::user()->role == 'admin')
+                        <h3 class="piket-stat-title">Status Hadir</h3>
+                    @else
+                        <h3 class="piket-stat-title">Terbaca Hadir</h3>
+                    @endif
                 </div>
 
                 <div class="piket-stat-body">
@@ -320,13 +328,17 @@
             <div class="piket-stat-card">
                 <div class="piket-stat-header">
                     <div class="piket-stat-icon" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M9 11l3 3L22 4"></path>
-                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                            class="bi bi-hourglass-split" viewBox="0 0 16 16">
+                            <path
+                                d="M2.5 15a.5.5 0 1 1 0-1h1v-1a4.5 4.5 0 0 1 2.557-4.06c.29-.139.443-.377.443-.59v-.7c0-.213-.154-.451-.443-.59A4.5 4.5 0 0 1 3.5 3V2h-1a.5.5 0 0 1 0-1h11a.5.5 0 0 1 0 1h-1v1a4.5 4.5 0 0 1-2.557 4.06c-.29.139-.443.377-.443.59v.7c0 .213.154.451.443.59A4.5 4.5 0 0 1 12.5 13v1h1a.5.5 0 0 1 0 1zm2-13v1c0 .537.12 1.045.337 1.5h6.326c.216-.455.337-.963.337-1.5V2zm3 6.35c0 .701-.478 1.236-1.011 1.492A3.5 3.5 0 0 0 4.5 13s.866-1.299 3-1.48zm1 0v3.17c2.134.181 3 1.48 3 1.48a3.5 3.5 0 0 0-1.989-3.158C8.978 9.586 8.5 9.052 8.5 8.351z" />
                         </svg>
                     </div>
-                    <h3 class="piket-stat-title">Status Pending</h3>
+                    @if (Auth::check() && Auth::user()->role == 'admin')
+                        <h3 class="piket-stat-title">Status Pending</h3>
+                    @else
+                        <h3 class="piket-stat-title">Terbaca Pending</h3>
+                    @endif
                 </div>
 
                 <div class="piket-stat-body">
@@ -346,14 +358,22 @@
 
                 <div class="d-flex">
                     <div class="justify-content-start">
-                        <h3>Table Riwayat Piket</h3>
-                        <p>Pantau kehadiran piket</p>
+                        @if (Auth::check() && Auth::user()->role == 'admin')
+                            <h3>Riwayat Piket Siswa</h3>
+                            <p>Riwayat semua siswa</p>
+                        @else
+                            <h3>Riwayat Piket Anda</h3>
+                            <p>Riwayat kehadiran piket</p>
+                        @endif
                     </div>
-                    <div class="justify-content-end ms-auto">
-                        <a href="{{ route('piketLog.export') }}" class="btn btn-success btn-lg">
-                            <i class="bi bi-printer-fill"></i> Eksport Data
-                        </a>
-                    </div>
+
+                    @if (Auth::check() && Auth::user()->role == 'admin')
+                        <div class="justify-content-end ms-auto">
+                            <a href="{{ route('piketLog.export') }}" class="btn btn-light btn-lg">
+                                <i class="bi bi-printer-fill"></i> Eksport Data
+                            </a>
+                        </div>
+                    @endif
                 </div>
 
                 <div class="piket-table-card mt-4">

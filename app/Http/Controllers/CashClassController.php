@@ -9,6 +9,7 @@ use App\Models\TransaksiKasMasuk;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -27,18 +28,20 @@ class CashClassController extends Controller
         abort_unless($siswa->role === 'siswa', 403);
         abort_unless(Auth::user()?->room_id === $siswa->room_id, 403);
 
-        $trx = TransaksiKasMasuk::create([
-            'id_user' => $siswa->id,
-            'nominal_masuk' => $validated['priceIn'],
-            'note' => $validated['note'],
-        ]);
+        DB::transaction(function () use ($siswa, $validated) {
+            $trx = TransaksiKasMasuk::create([
+                'id_user' => $siswa->id,
+                'nominal_masuk' => $validated['priceIn'],
+                'note' => $validated['note'],
+            ]);
 
-        $lastTotal = (float) (TotalKas::latest('id')->value('jumlah_total_kas') ?? 0);
+            $lastTotal = (float) (TotalKas::lockForUpdate()->latest('id')->value('jumlah_total_kas') ?? 0);
 
-        TotalKas::create([
-            'id_transaksi_masuk' => $trx->id,
-            'jumlah_total_kas' => $lastTotal + (float) $validated['priceIn'],
-        ]);
+            TotalKas::create([
+                'id_transaksi_masuk' => $trx->id,
+                'jumlah_total_kas' => $lastTotal + (float) $validated['priceIn'],
+            ]);
+        });
 
         return redirect()
             ->route('kas')
@@ -52,11 +55,20 @@ class CashClassController extends Controller
             'priceOut' => ['required', 'numeric', 'min:0'],
         ]);
 
-        TransaksiKasKeluar::create([
-            'id_user' => Auth::id(),
-            'nominal_keluar' => $validated['priceOut'],
-            'note' => $validated['note'],
-        ]);
+        DB::transaction(function () use ($validated) {
+            $trx = TransaksiKasKeluar::create([
+                'id_user' => Auth::id(),
+                'nominal_keluar' => $validated['priceOut'],
+                'note' => $validated['note'],
+            ]);
+
+            $lastTotal = (float) (TotalKas::lockForUpdate()->latest('id')->value('jumlah_total_kas') ?? 0);
+
+            TotalKas::create([
+                'id_transaksi_keluar' => $trx->id,
+                'jumlah_total_kas' => $lastTotal - (float) $validated['priceOut'],
+            ]);
+        });
 
         return redirect()
             ->route('kas')
@@ -65,12 +77,23 @@ class CashClassController extends Controller
 
     public function totalKas(Request $request)
     {
-        $masuk = TransaksiKasMasuk::with('user')->get()->map(function ($item) {
+        $userId = Auth::id();
+        $isAdmin = Auth::user()?->role === 'admin';
+
+        $masukQuery = TransaksiKasMasuk::with('user');
+        $keluarQuery = TransaksiKasKeluar::with('user');
+
+        if (! $isAdmin) {
+            $masukQuery->where('id_user', $userId);
+            $keluarQuery->where('id_user', $userId);
+        }
+
+        $masuk = $masukQuery->get()->map(function ($item) {
             $item->jenis = 'masuk';
 
             return $item;
         });
-        $keluar = TransaksiKasKeluar::with('user')->get()->map(function ($item) {
+        $keluar = $keluarQuery->get()->map(function ($item) {
             $item->jenis = 'keluar';
 
             return $item;

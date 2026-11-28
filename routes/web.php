@@ -7,6 +7,7 @@ use App\Http\Controllers\piketScheduleController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoomController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\WarningController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -29,11 +30,11 @@ Route::middleware(['IsLoggedIn'])->group(function () {
     Route::get('/schedulePiket/piket', [UserController::class, 'set_job'])->name('schedulePiket.piket');
     Route::get('/api/piket-data', [UserController::class, 'piketData'])->name('api.piket.data');
     Route::post('/attendance/{id}/confirm', [UserController::class, 'confirmAttendance'])->name('attendance.confirm')->middleware('IsAdmin');
+    Route::post('/attendance/{id}/absent', [UserController::class, 'markAbsent'])->name('attendance.absent')->middleware('IsAdmin');
     Route::get('/kas', [UserController::class, 'kas'])->name('kas');
-    Route::get('/historyKas', [UserController::class, 'historyKas'])->name('historyKas');
-    Route::get('/warningLog', [UserController::class, 'warningLog'])->name('warningLog');
-    Route::patch('/warningLog/{id}/read', [UserController::class, 'readWarning'])->name('warning.read');
-    Route::post('/warningLog/evaluate', [UserController::class, 'evaluateWarnings'])->name('warning.evaluate');
+    Route::get('/warningLog', [WarningController::class, 'warningLog'])->name('warningLog');
+    Route::patch('/warningLog/{id}/read', [WarningController::class, 'read'])->name('warning.read');
+    Route::post('/warningLog/evaluate', [WarningController::class, 'evaluate'])->name('warning.evaluate');
     Route::get('/payKas', [UserController::class, 'payKas'])->name('payKas');
     Route::get('/piketLog', [PiketLogController::class, 'piketLog'])->name('piketLog');
     Route::get('/profile', [ProfileController::class, 'profile'])->name('profile');

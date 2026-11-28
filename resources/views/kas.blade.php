@@ -237,7 +237,7 @@
                                 <i class="bi bi-people-fill fs-4"></i>
                             </div>
                             <div>
-                                <div class="fw-bold text-dark fs-5">{{ $siswa->count() }}</div>
+                                <div class="fw-bold text-dark fs-5">{{ $siswaSudahBayar ?? 0 }}</div>
                                 <small class="text-muted">Siswa iuran kas</small>
                             </div>
                         </div>
@@ -345,13 +345,18 @@
                 <div class="card-header">
                     <div class="d-flex">
                         <div class="d col">
-                            <h3>Riwayat Kas Kelas</h3>
-                            <p>Data iuran kas setiap hari jumat</p>
+                            @if (Auth::check() && Auth::user()->role == 'admin')
+                                <h3>Riwayat Kas Kelas</h3>
+                                <p>Data iuran kas semua siswa setiap hari jumat</p>
+                            @else
+                                <h3>Riwayat Pembayaran Kas</h3>
+                                <p>Data iuran kas anda setiap minggu nya</p>
+                            @endif
                         </div>
 
                         @if (Auth::check() && Auth::user()->role == 'admin')
                             <div class="justify-content-end ms-auto">
-                                <a href="{{ route('cashClass.export') }}" class="btn btn-success btn-lg">
+                                <a href="{{ route('cashClass.export') }}" class="btn btn-light btn-lg">
                                     <i class="bi bi-printer-fill"></i> Cetak Data
                                 </a>
                             </div>
@@ -359,7 +364,7 @@
                     </div>
                 </div>
 
-                <table class="container table-responsive" id="kas-table">
+                <table class="table-responsive" id="kas-table">
                     <thead>
                         <tr>
                             <th>No</th>
