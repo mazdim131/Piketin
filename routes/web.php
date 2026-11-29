@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\CashClassController;
+use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\ConfirmController;
+use App\Http\Controllers\MessageContactControler;
 use App\Http\Controllers\PiketLogController;
 use App\Http\Controllers\piketScheduleController;
 use App\Http\Controllers\ProfileController;
@@ -22,10 +24,11 @@ Route::get('/', function () {
 //     })->name('dashboard');
 // });
 
+Route::post('payments/midtrans-notification', [CheckoutController::class, 'receive']);
+
 Route::middleware(['IsLoggedIn'])->group(function () {
     Route::post('/logout', [UserController::class, 'logout'])->name('logout');
     Route::get('/home', [UserController::class, 'home'])->name('home');
-    Route::get('/about', [UserController::class, 'about'])->name('about');
     Route::get('/absent-students', [UserController::class, 'absentStudents'])->name('absent_students');
     Route::get('/schedulePiket/piket', [UserController::class, 'set_job'])->name('schedulePiket.piket');
     Route::get('/api/piket-data', [UserController::class, 'piketData'])->name('api.piket.data');
@@ -36,10 +39,12 @@ Route::middleware(['IsLoggedIn'])->group(function () {
     Route::patch('/warningLog/{id}/read', [WarningController::class, 'read'])->name('warning.read');
     Route::post('/warningLog/evaluate', [WarningController::class, 'evaluate'])->name('warning.evaluate');
     Route::get('/payKas', [UserController::class, 'payKas'])->name('payKas');
+    Route::post('/payKas', [UserController::class, 'createSnapToken'])->name('payKas.store');
     Route::get('/piketLog', [PiketLogController::class, 'piketLog'])->name('piketLog');
     Route::get('/profile', [ProfileController::class, 'profile'])->name('profile');
     Route::post('/attendance', [UserController::class, 'attendance'])->name('attendance');
     Route::get('/confirm', [ConfirmController::class, 'confirm'])->name('confirm');
+    Route::post('/message', [MessageContactControler::class, 'message'])->name('messageContact');
 
     // route untuk CRUD jadwal piket
     Route::get('/piket-schedule/{id}', [piketScheduleController::class, 'edit'])->name('piketSchedule.edit');
@@ -56,6 +61,14 @@ Route::middleware(['IsLoggedIn'])->group(function () {
     // export
     Route::get('/cash-class-export', [CashClassController::class, 'export'])->name('cashClass.export');
     Route::get('/log-piket-export', [UserController::class, 'createExcel'])->name('piketLog.export');
+
+    // midtrans
+    Route::get('/midtrans', [UserController::class, 'payKas'])->name('midtrans');
+    Route::post('/midtrans', [UserController::class, 'createSnapToken'])->name('midtrans.store');
+
+    Route::get('/about', function () {
+        return view('about');
+    })->name('about');
 });
 
 Route::middleware(['IsGuest'])->group(function () {

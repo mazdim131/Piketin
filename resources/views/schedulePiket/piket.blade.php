@@ -2,7 +2,9 @@
 
 @push('style')
     <style>
-        .card-table { border: 1px solid silver; }
+        .card-table {
+            border: 1px solid silver;
+        }
 
         #piket-schedule-table_wrapper .dataTables_length,
         #piket-schedule-table_wrapper .dataTables_filter {
@@ -138,12 +140,17 @@
         #piket-schedule-table.dataTable tbody tr:nth-child(odd) td {
             background-color: #ffffff;
         }
+
+        select {
+            height: 50px;
+            border-radius: 15px !important;
+        }
     </style>
 @endpush
 
 @section('content')
     <div class="container mt-5">
-        <div class="d-flex justify-content-between align-items-center mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
             @if (Auth::check() && Auth::user()->role == 'admin')
                 <div class="d-col">
                     <h1>Pengaturan Piket Siswa</h1>
@@ -157,8 +164,9 @@
             @endif
 
             @if (Auth::check() && Auth::user()->role == 'admin')
-                <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalTambahSiswa">Tambah
-                    Siswa</button>
+                <button type="button" class="btn btn-light btn-lg" data-bs-toggle="modal" data-bs-target="#modalTambahSiswa">
+                    <i class="bi bi-plus-circle"></i> Tambah Siswa
+                </button>
             @endif
         </div>
 
@@ -170,7 +178,8 @@
 
         <div class="piket-table-card mb-5">
             <div class="card-body">
-                <table id="piket-schedule-table">
+                <div class="table-responsive">
+                    <table id="piket-schedule-table">
                     <thead>
                         <tr>
                             <th style="width: 5%">No</th>
@@ -187,22 +196,27 @@
                         {{-- isian table --}}
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="modal modal-content-piketSchedule fade" id="modalTambahSiswa" tabindex="-1" aria-hidden="true">
+    <div class="modal fade" id="modalTambahSiswa" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content p-5">
+            <div class="modal-content border-0 p-5" style="border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                <div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+                    <div>
+                        <h4 class="modal-title fw-bold mb-1">Tambah Siswa Piket</h4>
+                        <p class="text-secondary mb-0 small">Atur jobdesk dan hari piket untuk siswa yang dipilih.</p>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
                 <form action="{{ route('piketSchedule.store') }}" method="POST">
                     @csrf
-                    <div class="">
-                        <h4 class="modal-title">Edit Piket Siswa</h4>
-                        <p class="text-secondary">Atur jobdesk dan hari piket untuk siswa yang dipilih.</p>
-                    </div>
-                    <div class="modal-body">
+                    <div class="modal-body p-0">
                         <div class="mb-3">
-                            <label class="form-label">Siswa</label>
+                            <label class="form-label fw-semibold">Siswa</label>
                             <select name="id_user" class="form-select @error('id_user') is-invalid @enderror" required>
                                 <option value="">-- Pilih Siswa --</option>
                                 @foreach ($siswa ?? [] as $s)
@@ -216,7 +230,7 @@
                             @enderror
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Hari Piket</label>
+                            <label class="form-label fw-semibold">Hari Piket</label>
                             <select name="day" class="form-select @error('day') is-invalid @enderror" required>
                                 @foreach (['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'] as $d)
                                     <option value="{{ $d }}" @selected(old('day') == $d)>{{ $d }}
@@ -228,7 +242,7 @@
                             @enderror
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Jobdesk</label>
+                            <label class="form-label fw-semibold">Jobdesk</label>
                             <select name="jobdesk" class="form-select @error('jobdesk') is-invalid @enderror" required>
                                 @foreach (['Menyapu', 'Mengepel', 'Lap Kaca'] as $j)
                                     <option value="{{ $j }}" @selected(old('jobdesk') == $j)>{{ $j }}
@@ -240,14 +254,9 @@
                             @enderror
                         </div>
                     </div>
-
-                    <div class="d-flex justify-content-center ms-auto gap-4">
-                        <div class="col-5">
-                            <button type="button" class="btn btn-danger w-100" data-bs-dismiss="modal">Batal</button>
-                        </div>
-                        <div class="col-5">
-                            <button type="submit" class="btn btn-success w-100">Simpan</button>
-                        </div>
+                    <div class="d-flex gap-3 mt-4">
+                        <button type="button" class="btn btn-light w-50 btn-lg" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-success w-50 btn-lg">Simpan</button>
                     </div>
                 </form>
             </div>
@@ -256,26 +265,31 @@
 
     <div class="modal fade" id="modalEditPiket" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content p-4">
+            <div class="modal-content border-0 p-5" style="border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                <div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+                    <div>
+                        <h4 class="modal-title fw-bold mb-1">Edit Piket Siswa</h4>
+                        <p class="text-secondary mb-0 small">Atur jobdesk dan hari piket untuk siswa yang dipilih.</p>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
                 <form method="POST">
                     @csrf
                     @method('PUT')
-                    <div class="">
-                        <h4 class="modal-title">Edit Piket Siswa</h4>
-                        <p class="text-secondary">Atur jobdesk dan hari piket untuk siswa yang dipilih.</p>
-                    </div>
-                    <div class="modal-body">
+                    <div class="modal-body p-0">
                         <div class="mb-3">
-                            <label class="form-label">Siswa</label>
+                            <label class="form-label fw-semibold">Siswa</label>
                             <select name="id_user" class="form-select" required>
                                 <option value="">-- Pilih Siswa --</option>
                                 @foreach ($siswa ?? [] as $s)
-                                    <option value="{{ $s->id }}">{{ $s->username }} ({{ $s->nis }})</option>
+                                    <option value="{{ $s->id }}">{{ $s->username }} ({{ $s->nis }})
+                                    </option>
                                 @endforeach
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Hari Piket</label>
+                            <label class="form-label fw-semibold">Hari Piket</label>
                             <select name="day" class="form-select" required>
                                 @foreach (['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'] as $d)
                                     <option value="{{ $d }}">{{ $d }}</option>
@@ -283,7 +297,7 @@
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label">Jobdesk</label>
+                            <label class="form-label fw-semibold">Jobdesk</label>
                             <select name="jobdesk" class="form-select" required>
                                 @foreach (['Menyapu', 'Mengepel', 'Lap Kaca'] as $j)
                                     <option value="{{ $j }}">{{ $j }}</option>
@@ -291,14 +305,9 @@
                             </select>
                         </div>
                     </div>
-
-                    <div class="d-flex justify-content-center ms-auto gap-4">
-                        <div class="col-5">
-                            <button type="button" class="btn btn-danger w-100" data-bs-dismiss="modal">Batal</button>
-                        </div>
-                        <div class="col-5">
-                            <button type="submit" class="btn btn-success w-100">Simpan</button>
-                        </div>
+                    <div class="d-flex gap-3 mt-4">
+                        <button type="button" class="btn btn-light w-50 btn-lg" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-success w-50 btn-lg">Simpan</button>
                     </div>
                 </form>
             </div>
@@ -314,6 +323,7 @@
                 serverSide: true,
                 ajax: "{{ route('piketSchedule.index') }}",
                 dom: 'rt<"piket-table-footer d-flex justify-content-between align-items-center flex-wrap gap-3 mt-3"ip>',
+                pageLenght: 10,
                 language: {
                     info: "Menampilkan _START_-_END_ dari _TOTAL_ siswa",
                     paginate: {
@@ -323,9 +333,7 @@
                     emptyTable: "Belum ada data jadwal piket",
                     zeroRecords: "Data tidak ditemukan"
                 },
-                columns:
-                [
-                    {
+                columns: [{
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',
                         orderable: false,
@@ -359,7 +367,7 @@
                 ]
             });
 
-            $('#modalEditPiket').on('show.bs.modal', function (event) {
+            $('#modalEditPiket').on('show.bs.modal', function(event) {
                 var button = $(event.relatedTarget);
                 var modal = $(this);
 

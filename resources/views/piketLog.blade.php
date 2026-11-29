@@ -270,8 +270,9 @@
 @section('content')
     <div class="container mt-5">
 
-        <div class="d-flex gap-4">
-            <div class="piket-stat-card">
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="piket-stat-card">
                 <div class="piket-stat-header">
                     <div class="piket-stat-icon bg-primary" aria-hidden="true">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
@@ -297,7 +298,9 @@
                         alt="Ilustrasi piket">
                 </div>
             </div>
+            </div>
 
+            <div class="col-12 col-md-6 col-xl-4">
             <div class="piket-stat-card">
                 <div class="piket-stat-header">
                     <div class="piket-stat-icon bg-success" aria-hidden="true">
@@ -324,7 +327,9 @@
                         alt="Ilustrasi piket">
                 </div>
             </div>
+            </div>
 
+            <div class="col-12 col-md-6 col-xl-4">
             <div class="piket-stat-card">
                 <div class="piket-stat-header">
                     <div class="piket-stat-icon" aria-hidden="true">
@@ -351,9 +356,10 @@
                         alt="Ilustrasi piket">
                 </div>
             </div>
+            </div>
         </div>
 
-        <div class="container mt-5">
+        <div class="container mt-5 mb-5">
             <div class="card p-5 rounded-5">
 
                 <div class="d-flex">
@@ -378,7 +384,8 @@
 
                 <div class="piket-table-card mt-4">
                     <div class="card-body">
-                        <table class="table-responsive" id="piket-log-table">
+                        <div class="table-responsive">
+                            <table id="piket-log-table">
                             <thead>
                                 <tr>
                                     <th style="width: 5%">No</th>
@@ -394,6 +401,7 @@
                                 {{-- isian table --}}
                             </tbody>
                         </table>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -409,6 +417,7 @@
                 serverSide: true,
                 ajax: "{{ route('piketLog') }}",
                 dom: 'rt<"piket-table-footer d-flex justify-content-between align-items-center flex-wrap gap-3 mt-3"ip>',
+                pageLenght: 10,
                 language: {
                     info: "Menampilkan _START_-_END_ dari _TOTAL_ siswa",
                     paginate: {

@@ -285,9 +285,7 @@
             word-break: break-word;
         }
 
-        /* =========================
-       Responsif
-       ========================= */
+        
         @media (max-width: 768px) {
             .kepala-profil {
                 margin-top: -60px;

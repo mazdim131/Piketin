@@ -1,6 +1,4 @@
-/* =========================
-   Navbar
-   ========================= */
+
 .piketin-navbar {
     margin: 16px auto;
     background: #ffffff;
@@ -240,9 +238,7 @@
     }
 }
 
-/* =========================
-   Profile Icon
-   ========================= */
+
 .piketin-profile {
     display: flex;
     align-items: center;
@@ -275,9 +271,7 @@
     cursor: default;
 }
 
-/* =========================
-   Container Table
-   ========================= */
+
 .piket-table-card {
     background: #ffffff;
     border: 1px solid #e5e7eb;
@@ -295,7 +289,7 @@
     width: 100%;
 }
 
-/* Header pojok atas ikut radius */
+
 .piket-table-card thead tr:first-child th:first-child {
     border-top-left-radius: 12px;
 }
@@ -304,9 +298,7 @@
     border-top-right-radius: 12px;
 }
 
-/* =========================
-   Header
-   ========================= */
+
 #piket-schedule-table thead th {
     background: #f8fafc;
     color: #64748b;
@@ -320,9 +312,7 @@
     white-space: nowrap;
 }
 
-/* =========================
-   Body
-   ========================= */
+
 #piket-schedule-table tbody td {
     padding: 16px 16px;
     border-bottom: 1px solid #f1f5f9;
@@ -352,9 +342,7 @@
     color: #0f172a;
 }
 
-/* =========================
-   Badge Jobdesk
-   ========================= */
+
 .badge-jobdesk {
     display: inline-block;
     border: 1px solid #fca5a5;
@@ -368,9 +356,7 @@
     white-space: nowrap;
 }
 
-/* =========================
-   Day Buttons
-   ========================= */
+
 .day-buttons {
     display: flex;
     flex-wrap: wrap;
@@ -422,9 +408,7 @@
     background: #ffffff;
 }
 
-/* =========================
-   Action Buttons
-   ========================= */
+
 .action-buttons {
     display: flex;
     gap: 8px;
@@ -466,9 +450,7 @@
     color: #dc2626;
 }
 
-/* =========================
-   Footer Table
-   ========================= */
+
 .piket-table-footer {
     border-top: 1px solid #e5e7eb;
     background: #ffffff;
@@ -503,9 +485,7 @@
     flex-wrap: wrap;
 }
 
-/* =========================
-   Pagination Base
-   ========================= */
+
 .piket-table-card .dataTables_paginate .paginate_button {
     display: inline-flex;
     align-items: center;
@@ -525,7 +505,7 @@
     box-sizing: border-box;
 }
 
-/* Previous / Next */
+
 .piket-table-card .dataTables_paginate .paginate_button.previous,
 .piket-table-card .dataTables_paginate .paginate_button.next {
     border: none;
@@ -542,7 +522,7 @@
     text-decoration: none;
 }
 
-/* Disabled State */
+
 .piket-table-card .dataTables_paginate .paginate_button.disabled {
     opacity: 0.4;
     cursor: not-allowed;
@@ -557,7 +537,7 @@
     text-decoration: none;
 }
 
-/* Hover State */
+
 .piket-table-card .dataTables_paginate .paginate_button:hover {
     background: #f8fafc;
     color: #374151;
@@ -565,7 +545,7 @@
     text-decoration: none;
 }
 
-/* Active Page */
+
 .piket-table-card .dataTables_paginate .paginate_button.current {
     border: 1px solid #f87171;
     color: #ef4444;
@@ -585,9 +565,7 @@
     text-decoration: none !important;
 }
 
-/* =========================
-   Top controls (jika ada search/length)
-   ========================= */
+
 .piket-table-card .dataTables_filter input {
     border: 1px solid #d1d5db;
     border-radius: 8px;
@@ -602,9 +580,7 @@
     font-size: 13px;
 }
 
-/* =========================
-   Responsive
-   ========================= */
+
 @media (max-width: 768px) {
     .day-buttons {
         gap: 4px;
@@ -627,3 +603,9 @@
         font-size: 13px;
     }
 }
+
+.card{transition:transform .25s ease,box-shadow .25s ease;max-width:100%} .piket-stat-card{max-width:100%}.card:hover{transform:translateY(-2px)} img{max-width:100%;height:auto}
+.btn{transition:all .2s ease}
+.btn:hover{transform:translateY(-1px)}
+table tbody tr{transition:background .15s ease}
+table tbody tr:hover{background:#f8fafc}

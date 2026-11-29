@@ -6,7 +6,7 @@
             border: 1px solid silver;
         }
 
-        /* Baris atas: Show entries & Search sejajar kiri-kanan */
+        
         #kas-table_wrapper .dataTables_length,
         #kas-table_wrapper .dataTables_filter {
             margin-bottom: 14px;
@@ -21,7 +21,7 @@
             gap: 8px;
         }
 
-        /* Dropdown "Show entries" & input "Search" */
+        
         #kas-table_wrapper .dataTables_length select,
         #kas-table_wrapper .dataTables_filter input[type="search"] {
             border: 1px solid #d1d5db;
@@ -40,7 +40,7 @@
             box-shadow: 0 0 0 3px rgba(74, 195, 107, 0.18);
         }
 
-        /* Baris bawah: Info & Pagination sejajar kiri-kanan */
+        
         #kas-table_wrapper .dataTables_info {
             margin-top: 14px;
             font-size: 13px;
@@ -57,7 +57,7 @@
             padding-top: 0 !important;
         }
 
-        /* Tombol pagination */
+        
         #kas-table_wrapper .dataTables_paginate .paginate_button {
             display: inline-flex;
             align-items: center;
@@ -82,7 +82,7 @@
             background: #eefbf2 !important;
         }
 
-        /* Halaman aktif */
+        
         #kas-table_wrapper .dataTables_paginate .paginate_button.current,
         #kas-table_wrapper .dataTables_paginate .paginate_button.current:hover {
             background: #4ac36b !important;
@@ -91,13 +91,13 @@
             font-weight: 600;
         }
 
-        /* Tombol Previous/Next saat nonaktif */
+        
         #kas-table_wrapper .dataTables_paginate .paginate_button.disabled {
             opacity: 0.45;
             cursor: not-allowed !important;
         }
 
-        /* Wrapper kartu tabel */
+        
         .kas-table-wrapper {
             background: #ffffff;
             border: 1px solid #e5e7eb;
@@ -105,7 +105,7 @@
             overflow: hidden;
         }
 
-        /* Reset dasar tabel */
+        
         #kas-table.dataTable {
             width: 100% !important;
             margin: 0 !important;
@@ -113,7 +113,7 @@
             border-spacing: 0;
         }
 
-        /* Header hijau */
+        
         #kas-table.dataTable thead th {
             background-color: #4ac36b;
             color: #ffffff;
@@ -124,7 +124,7 @@
             text-align: left;
         }
 
-        /* Sudut melengkung header ujung kiri & kanan */
+        
         #kas-table.dataTable thead th:first-child {
             border-top-left-radius: 12px;
             text-align: center;
@@ -135,7 +135,7 @@
             border-top-right-radius: 12px;
         }
 
-        /* Sel isi tabel */
+        
         #kas-table.dataTable tbody td {
             padding: 14px 20px;
             font-size: 13.5px;
@@ -145,14 +145,14 @@
             vertical-align: middle;
         }
 
-        /* Kolom nomor (No) */
+        
         #kas-table.dataTable tbody td:first-child {
             text-align: center;
             font-weight: 700;
             color: #1f2937;
         }
 
-        /* Baris selang-seling (zebra) mulai baris ke-2 */
+        
         #kas-table.dataTable tbody tr:nth-child(even) td {
             background-color: #f4f5f7;
         }
@@ -200,7 +200,7 @@
                         <div class="d-flex align-items-center gap-3">
                             <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
                                 style="width: 48px; height: 48px; background-color: #039855;">
-                                <i class="bi bi-wallet2 fs-4"></i>
+                                <i class="bi bi-bag-plus-fill fs-2"></i>
                             </div>
                             <div>
                                 <div class="fw-bold text-dark fs-5">+Rp {{ number_format($totalMasuk, 0, ',', '.') }}
@@ -217,7 +217,7 @@
                         <div class="d-flex align-items-center gap-3">
                             <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
                                 style="width: 48px; height: 48px; background-color: #E53E3E;">
-                                <i class="bi bi-credit-card-2-front fs-4"></i>
+                                <i class="bi bi-bag-dash-fill fs-2"></i>
                             </div>
                             <div>
                                 <div class="fw-bold text-dark fs-5">- Rp. {{ number_format($totalKeluar, 0, ',', '.') }}
@@ -234,7 +234,7 @@
                         <div class="d-flex align-items-center gap-3">
                             <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
                                 style="width: 48px; height: 48px; background-color: #039855;">
-                                <i class="bi bi-people-fill fs-4"></i>
+                                <i class="bi bi-check-circle-fill fs-2"></i>
                             </div>
                             <div>
                                 <div class="fw-bold text-dark fs-5">{{ $siswaSudahBayar ?? 0 }}</div>
@@ -250,7 +250,7 @@
                         <div class="d-flex align-items-center gap-3">
                             <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
                                 style="width: 48px; height: 48px; background-color: #E53E3E;">
-                                <i class="bi bi-person-exclamation fs-4"></i>
+                                <i class="bi bi-x-circle-fill fs-2"></i>
                             </div>
                             <div>
                                 <div class="fw-bold text-dark fs-5">{{ $siswaBelumBayar }}</div>
@@ -263,11 +263,11 @@
         </div>
 
         @if (Auth::check() && Auth::user()->role == 'admin')
-            <div class="d-flex gap-5">
+            <div class="d-flex flex-wrap gap-5">
 
                 <div class="container mt-5">
                     <div class="row">
-                        <div class="col">
+                        <div class="col-12 col-md-6">
 
                             <div class="card w-100 p-5 rounded-5">
                                 <h3>Input Uang Masuk</h3>
@@ -303,7 +303,7 @@
                             </div>
 
                         </div>
-                        <div class="col">
+                        <div class="col-12 col-md-6">
 
                             <div class="card w-100 p-5 rounded-5">
                                 <h3>Input Uang Keluar</h3>
@@ -360,11 +360,30 @@
                                     <i class="bi bi-printer-fill"></i> Cetak Data
                                 </a>
                             </div>
+                        @else
+                            <form action="{{ route('midtrans.store') }}" method="POST" id="form-checkout">
+                                @csrf
+
+                                <div class="d-flex align-items-center gap-3 flex-wrap">
+                                    <div id="checkout-inputs" class="d-flex align-items-center gap-2">
+                                        <label for="price" class="mb-0 small text-muted">Nominal</label>
+                                        <div class="input-group input-group-sm" style="max-width: 150px;">
+                                            <span class="input-group-text">Rp</span>
+                                            <input type="number" name="price" id="price" class="form-control" value="5000" min="1000" step="1000">
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-success btn-lg px-4" id="btn-checkout">
+                                        <i class="bi bi-qr-code"></i> Bayar Via QRIS
+                                    </button>
+                                </div>
+                            </form>
                         @endif
                     </div>
                 </div>
 
-                <table class="table-responsive" id="kas-table">
+                <div class="table-responsive">
+                    <table id="kas-table">
                     <thead>
                         <tr>
                             <th>No</th>
@@ -379,6 +398,7 @@
 
                     <tbody></tbody>
                 </table>
+                </div>
 
             </div>
         </div>
@@ -387,13 +407,59 @@
 @endsection
 
 @push('script')
+    <script src="{{ config('midtrans.snap_js_url') }}" data-client-key="{{ config('midtrans.client_key') }}"></script>
     <script>
         $(document).ready(function() {
+            $('#form-checkout').on('submit', function(e) {
+                e.preventDefault();
+
+                const $form = $(this);
+                const $button = $('#btn-checkout');
+                $button.prop('disabled', true).text('Memproses...');
+
+                $.ajax({
+                    url: '/midtrans',
+                    method: 'POST',
+                    data: $form.serialize(),
+                    headers: {
+                        'X-CSRF-TOKEN': $('input[name="_token"]').val()
+                    },
+                    success: function(response) {
+                        if (response.snap_token) {
+                            snap.pay(response.snap_token, {
+                                onSuccess: function(result) {
+                                    window.location.reload();
+                                },
+                                onPending: function(result) {
+                                    alert('Pembayaran sedang diproses.');
+                                    window.location.reload();
+                                },
+                                onError: function(result) {
+                                    alert('Pembayaran gagal.');
+                                    $button.prop('disabled', false).html('<i class="bi bi-qr-code"></i> Bayar Via QRIS');
+                                },
+                                onClose: function() {
+                                    $button.prop('disabled', false).html('<i class="bi bi-qr-code"></i> Bayar Via QRIS');
+                                }
+                            });
+                        } else {
+                            alert('Snap token tidak ditemukan.');
+                            $button.prop('disabled', false).html('<i class="bi bi-qr-code"></i> Bayar Via QRIS');
+                        }
+                    },
+                    error: function(xhr) {
+                        alert(xhr.responseJSON?.message || 'Gagal membuat pembayaran.');
+                        $button.prop('disabled', false).html('<i class="bi bi-qr-code"></i> Bayar Via QRIS');
+                    }
+                });
+            });
+
             $('#kas-table').DataTable({
                 processing: true,
                 serverSide: true,
                 ajax: "{{ route('cashClass.total') }}",
                 dom: 'rt<"piket-table-footer d-flex justify-content-between align-items-center flex-wrap gap-3 mt-3"ip>',
+                pageLenght: 10,
                 language: {
                     info: "Menampilkan _START_-_END_ dari _TOTAL_ siswa",
                     paginate: {

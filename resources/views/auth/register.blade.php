@@ -19,7 +19,7 @@
             padding: 1.5rem 2rem 1rem 2rem;
         }
 
-        /* Custom Input Styling */
+        
         .custom-input {
             border: 1.5px solid #059669 !important;
             border-radius: 10px !important;
@@ -38,7 +38,7 @@
             border-color: #059669 !important;
         }
 
-        /* Checkbox Styling */
+        
         .custom-checkbox {
             border: 1.5px solid #059669 !important;
             border-radius: 4px;
@@ -50,7 +50,7 @@
             border-color: #059669 !important;
         }
 
-        /* Right Banner */
+        
         .banner-card {
             background-color: #059669;
             border-radius: 24px;

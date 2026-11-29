@@ -278,8 +278,9 @@
             @endif
         </div>
 
-        <div class="d-flex gap-4">
-            <div class="piket-stat-card">
+        <div class="row g-4">
+            <div class="col-12 col-md-6 col-xl-4">
+                <div class="piket-stat-card">
                 <div class="piket-stat-header">
                     <div class="piket-stat-icon bg-primary" aria-hidden="true">
                         <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
@@ -301,7 +302,9 @@
                         alt="Ilustrasi piket">
                 </div>
             </div>
+            </div>
 
+            <div class="col-12 col-md-6 col-xl-4">
             <div class="piket-stat-card">
                 <div class="piket-stat-header">
                     <div class="piket-stat-icon bg-danger" aria-hidden="true">
@@ -324,6 +327,9 @@
                         alt="Ilustrasi piket">
                 </div>
             </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-xl-4">
             <div class="piket-stat-card">
                 <div class="piket-stat-header">
                     <div class="piket-stat-icon bg-success" aria-hidden="true">
@@ -346,25 +352,30 @@
                         alt="Ilustrasi piket">
                 </div>
             </div>
+            </div>
         </div>
 
-        <div class="card p-3 mt-5">
-            <table class="table" id="warning-log-table">
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Siswa</th>
-                        <th>Jadwal (Hari / Jobdesk)</th>
-                        <th>Periode Minggu</th>
-                        <th>Status</th>
+        <div class="piket-table-card mt-4">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table" id="warning-log-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Siswa</th>
+                            <th>Jadwal (Hari / Jobdesk)</th>
+                            <th>Periode Minggu</th>
+                            <th>Status</th>
 
-                        @if (Auth::check() && Auth::user()->role == 'admin')
-                            <th>Aksi</th>
-                        @endif
-                    </tr>
-                </thead>
-                <tbody></tbody>
-            </table>
+                            @if (Auth::check() && Auth::user()->role == 'admin')
+                                <th>Aksi</th>
+                            @endif
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+                </div>
+            </div>
         </div>
     </div>
 @endsection
@@ -377,6 +388,7 @@
                 serverSide: true,
                 ajax: "{{ route('warningLog') }}",
                 dom: 'rt<"piket-table-footer d-flex justify-content-between align-items-center flex-wrap gap-3 mt-3"ip>',
+                pageLenght: 10,
                 language: {
                     paginate: {
                         previous: "Sebelumnya",

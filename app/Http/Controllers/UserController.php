@@ -4,12 +4,14 @@ namespace App\Http\Controllers;
 
 use App\Exports\PiketLogExport;
 use App\Models\AbsensiPiket;
+use App\Models\PayKas;
 use App\Models\RiwayatPiket;
 use App\Models\Room;
 use App\Models\TotalKas;
 use App\Models\TransaksiKasKeluar;
 use App\Models\TransaksiKasMasuk;
 use App\Models\User;
+use App\Services\Midtrans\CreateSnapTokenService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -198,7 +200,7 @@ class UserController extends Controller
 
         $hadirToday = AbsensiPiket::whereIn('id_user', $siswaIds)
             ->where('status', 'Hadir')
-            ->whereDate('created_at', now()->toDateString())
+            ->whereDate('updated_at', now()->toDateString())
             ->distinct('id_user')
             ->count('id_user');
 
@@ -348,6 +350,38 @@ class UserController extends Controller
     public function payKas()
     {
         return view('payKas');
+    }
+
+    public function createSnapToken(Request $request)
+    {
+        try {
+            $validated = $request->validate([
+                'price' => ['required', 'numeric', 'min:0'],
+            ]);
+
+            $payKas = PayKas::create([
+                'id_user' => Auth::id(),
+                'price' => $validated['price'],
+                'order_code' => 'ORDER-'.strtoupper(uniqid()),
+                'status' => 'Pending',
+                'payment_method' => 'QRIS',
+            ]);
+
+            $snapToken = (new CreateSnapTokenService($payKas))->getSnapToken();
+
+            $payKas->update(['snap_code' => $snapToken]);
+
+            return response()->json([
+                'snap_token' => $snapToken,
+                'order_code' => $payKas->order_code,
+            ]);
+        } catch (\Throwable $e) {
+            report($e);
+
+            return response()->json([
+                'message' => $e->getMessage(),
+            ], 500);
+        }
     }
 
     public function schedulePiket()

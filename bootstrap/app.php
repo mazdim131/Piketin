@@ -20,6 +20,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'IsGuest' => IsGuest::class,
             'IsAdmin' => IsAdmin::class,
         ]);
+        $middleware->preventRequestForgery(except: ['payments/midtrans-notification']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

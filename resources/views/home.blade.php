@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="container py-4">
+    <div class="container py-4 halaman-beranda">
 
         {{-- alert --}}
         @if (Session::get('success'))
@@ -38,7 +38,7 @@
         <div class="row g-4 mb-4">
             <!-- Card Jumlah Kehadiran (Hijau) -->
             <div class="col-12 col-lg-6">
-                <div class="card border-0 shadow-sm p-3 p-md-4 rounded-5 text-white h-100"
+                <div class="card border-0 shadow-sm p-3 p-md-4 rounded-5 text-white h-100 kartu-kehadiran kartu-hijau"
                     style="background-color: #039855;">
                     <div class="row h-100 align-items-center">
                         <div class="col-7 d-flex flex-column justify-content-between h-100">
@@ -55,7 +55,7 @@
                                 class="btn btn-warning text-dark fw-bold rounded-4 px-3 py-2 w-100 d-flex align-items-center justify-content-center gap-2 mt-3"
                                 style="background-color: #FFEE00; border: none;" data-bs-toggle="modal"
                                 data-bs-target="#modalAbsensi">
-                                <i class="bi bi-wallet2 fs-5"></i> Absen Piket
+                                <i class="bi bi-pencil-fill"></i> Absen Piket
                             </button>
                         </div>
                     </div>
@@ -64,7 +64,8 @@
 
             <!-- Card Jumlah Ketidakhadiran (Biru Muda) -->
             <div class="col-12 col-lg-6">
-                <div class="card border-0 shadow-sm p-3 p-md-4 rounded-5 h-100" style="background-color: #F2F7FB;">
+                <div class="card border-0 shadow-sm p-3 p-md-4 rounded-5 h-100 kartu-kehadiran kartu-biru"
+                    style="background-color: #F2F7FB;">
                     <div class="row h-100 align-items-center">
                         <div class="col-7 d-flex flex-column justify-content-between h-100">
                             <div>
@@ -92,15 +93,25 @@
         <!-- Section 2: Kondisi Keuangan -->
         <div class="mb-4 mt-5">
             <div class="row g-3">
-                <h3 class="fw-bold text-dark mb-3">Kas Rayon</h3>
+
+                <div class="d-flex">
+
+                    <div class="justify-content-start">
+                        <h3 class="fw-bold">Kas Rayon</h3>
+                    </div>
+
+                    <div class="justify-content-end ms-auto">
+                        <p>Pantau keuangan kelas secara transparan</p>
+                    </div>
+                </div>
 
                 <!-- Card 1: Uang Kas Terkumpul -->
                 <div class="col-12 col-sm-6 col-xl-3">
-                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
+                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 kartu-kas">
                         <div class="d-flex align-items-center gap-3">
                             <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
                                 style="width: 48px; height: 48px; background-color: #039855;">
-                                <i class="bi bi-wallet2 fs-4"></i>
+                                <i class="bi bi-bag-plus-fill fs-2"></i>
                             </div>
                             <div>
                                 <div class="fw-bold text-dark fs-5">+Rp {{ number_format($totalMasuk, 0, ',', '.') }}
@@ -113,11 +124,11 @@
 
                 <!-- Card 2: Uang Kas Dikeluarkan -->
                 <div class="col-12 col-sm-6 col-xl-3">
-                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
+                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 kartu-kas">
                         <div class="d-flex align-items-center gap-3">
                             <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
                                 style="width: 48px; height: 48px; background-color: #E53E3E;">
-                                <i class="bi bi-credit-card-2-front fs-4"></i>
+                                <i class="bi bi-bag-dash-fill fs-2"></i>
                             </div>
                             <div>
                                 <div class="fw-bold text-dark fs-5">- Rp. {{ number_format($totalKeluar, 0, ',', '.') }}
@@ -130,11 +141,11 @@
 
                 <!-- Card 3: Siswa Iuran Kas -->
                 <div class="col-12 col-sm-6 col-xl-3">
-                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
+                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 kartu-kas">
                         <div class="d-flex align-items-center gap-3">
                             <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
                                 style="width: 48px; height: 48px; background-color: #039855;">
-                                <i class="bi bi-people-fill fs-4"></i>
+                                <i class="bi bi-check-circle-fill fs-2"></i>
                             </div>
                             <div>
                                 <div class="fw-bold text-dark fs-5">{{ $siswaSudahBayar ?? 0 }}</div>
@@ -146,11 +157,11 @@
 
                 <!-- Card 4: Siswa Belum Iuran -->
                 <div class="col-12 col-sm-6 col-xl-3">
-                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
+                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 kartu-kas">
                         <div class="d-flex align-items-center gap-3">
                             <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
                                 style="width: 48px; height: 48px; background-color: #E53E3E;">
-                                <i class="bi bi-person-exclamation fs-4"></i>
+                                <i class="bi bi-x-circle-fill fs-2"></i>
                             </div>
                             <div>
                                 <div class="fw-bold text-dark fs-5">{{ $siswaBelumBayar }}</div>
@@ -164,12 +175,25 @@
 
         <!-- Section 3: Fitur Lainnya -->
         <div class="mb-4 mt-5">
-            <h3 class="fw-bold text-dark mb-3">Fitur Lainnya</h3>
+
+            <div class="d-flex">
+
+                <div class="justify-content-start">
+                    <h3 class="fw-bold text-dark mb-3">Fitur Lainnya</h3>
+                </div>
+
+                <div class="justify-content-end ms-auto">
+                    <p>Tersedia pilihan layanan website PIKETIN</p>
+                </div>
+
+            </div>
+
             <div class="row g-4 mt-2">
                 @if (Auth::check() && Auth::user()->role == 'admin')
                     <!-- Fitur 1: Pendataan -->
                     <div class="col-12 col-sm-6 col-lg-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 position-relative">
+                        <div
+                            class="card border border-light-subtle rounded-4 bg-white h-100 position-relative kartu-fitur" style="padding: 20px;">
                             <a href="{{ route('schedulePiket.piket') }}" class="text-decoration-none">
                                 <div class="card-body p-0 d-flex flex-column justify-content-between h-100">
                                     <div>
@@ -180,9 +204,9 @@
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
                                         <a href="{{ route('schedulePiket.piket') }}"
-                                            class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
+                                            class="btn rounded-circle d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
-                                            <i class="bi bi-exclamation-lg fs-4"></i>
+                                            <i class="bi bi-clipboard-fill fs-2"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -190,9 +214,10 @@
                         </div>
                     </div>
 
-                    <!-- Fitur 2: Konfirmasi -->
+                    <!-- Fitur 2: Riwayat piket -->
                     <div class="col-12 col-sm-6 col-lg-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 position-relative">
+                        <div
+                            class="card border border-light-subtle rounded-4 bg-white h-100 position-relative kartu-fitur" style="padding: 20px;">
                             <a href="{{ route('piketLog') }}" class="text-decoration-none">
                                 <div class="card-body p-0 d-flex flex-column justify-content-between h-100">
                                     <div>
@@ -203,9 +228,9 @@
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
                                         <a href="{{ route('piketLog') }}"
-                                            class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
+                                            class="btn rounded-circle d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
-                                            <i class="bi bi-people-fill fs-5"></i>
+                                            <i class="bi bi-hourglass-split fs-2"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -215,7 +240,8 @@
 
                     <!-- Fitur 3: Kas Kelas -->
                     <div class="col-12 col-sm-6 col-lg-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 position-relative">
+                        <div
+                            class="card border border-light-subtle rounded-4 bg-white h-100 position-relative kartu-fitur" style="padding: 20px;">
                             <a href="{{ route('kas') }}" class="text-decoration-none">
                                 <div class="card-body p-0 d-flex flex-column justify-content-between h-100">
                                     <div>
@@ -226,9 +252,9 @@
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
                                         <a href="{{ route('kas') }}"
-                                            class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
+                                            class="btn rounded-circle d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
-                                            <i class="bi bi-hourglass-split fs-5"></i>
+                                            <i class="bi bi-piggy-bank-fill fs-2"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -238,7 +264,8 @@
 
                     <!-- Fitur 4: Riwayat Kas -->
                     <div class="col-12 col-sm-6 col-lg-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 position-relative">
+                        <div
+                            class="card border border-light-subtle rounded-4 bg-white h-100 position-relative kartu-fitur" style="padding: 20px;">
                             <a href="{{ route('warningLog') }}" class="text-decoration-none">
                                 <div class="card-body p-0 d-flex flex-column justify-content-between h-100">
                                     <div>
@@ -249,9 +276,9 @@
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
                                         <a href="{{ route('warningLog') }}"
-                                            class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
+                                            class="btn rounded-circle d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
-                                            <i class="bi bi-calendar-event fs-5"></i>
+                                            <i class="bi bi-currency-exchange fs-2"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -261,7 +288,8 @@
                 @else
                     {{-- Fitur 1: Peringatan --}}
                     <div class="col-12 col-sm-6 col-lg-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 position-relative">
+                        <div
+                            class="card border border-light-subtle rounded-4 bg-white h-100 position-relative kartu-fitur" style="padding: 20px;">
                             <a href="{{ route('warningLog') }}" class="text-decoration-none">
                                 <div class="card-body p-0 d-flex flex-column justify-content-between h-100">
                                     <div>
@@ -272,9 +300,9 @@
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
                                         <a href="{{ route('warningLog') }}"
-                                            class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
+                                            class="btn rounded-circle d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
-                                            <i class="bi bi-exclamation-lg fs-4"></i>
+                                            <i class="bi bi-exclamation-circle-fill fs-2"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -284,7 +312,8 @@
 
                     <!-- Fitur 2: Bayar Kas -->
                     <div class="col-12 col-sm-6 col-lg-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 position-relative">
+                        <div
+                            class="card border border-light-subtle rounded-4 bg-white h-100 position-relative kartu-fitur" style="padding: 20px;">
                             <a href="{{ route('kas') }}" class="text-decoration-none">
                                 <div class="card-body p-0 d-flex flex-column justify-content-between h-100">
                                     <div>
@@ -295,9 +324,9 @@
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
                                         <a href="{{ route('kas') }}"
-                                            class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
+                                            class="btn rounded-circle d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
-                                            <i class="bi bi-people-fill fs-5"></i>
+                                            <i class="bi bi-credit-card-fill fs-2"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -307,7 +336,8 @@
 
                     <!-- Fitur 3: Riwayat Piket -->
                     <div class="col-12 col-sm-6 col-lg-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 position-relative">
+                        <div
+                            class="card border border-light-subtle rounded-4 bg-white h-100 position-relative kartu-fitur" style="padding: 20px;">
                             <a href="{{ route('piketLog') }}" class="text-decoration-none">
                                 <div class="card-body p-0 d-flex flex-column justify-content-between h-100">
                                     <div>
@@ -318,9 +348,9 @@
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
                                         <a href="{{ route('piketLog') }}"
-                                            class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
+                                            class="btn rounded-circle d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
-                                            <i class="bi bi-hourglass-split fs-5"></i>
+                                            <i class="bi bi-hourglass-split fs-2"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -330,7 +360,8 @@
 
                     <!-- Fitur 4: Jadwal Piket -->
                     <div class="col-12 col-sm-6 col-lg-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100 position-relative">
+                        <div
+                            class="card border border-light-subtle rounded-4 bg-white h-100 position-relative kartu-fitur" style="padding: 20px;">
                             <a href="{{ route('piketSchedule.index') }}" class="text-decoration-none">
                                 <div class="card-body p-0 d-flex flex-column justify-content-between h-100">
                                     <div>
@@ -341,9 +372,9 @@
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"
                                             class="img-fluid" style="max-height: 150px;">
                                         <a href="{{ route('piketSchedule.index') }}"
-                                            class="btn rounded-3 d-flex align-items-center justify-content-center text-white p-2"
+                                            class="btn rounded-circle d-flex align-items-center justify-content-center text-white p-2"
                                             style="background-color: #039855; width: 44px; height: 44px;">
-                                            <i class="bi bi-calendar-event fs-5"></i>
+                                            <i class="bi bi-calendar-event-fill fs-2"></i>
                                         </a>
                                     </div>
                                 </div>
@@ -375,7 +406,8 @@
                         <div class="d-flex align-items-center justify-content-center bg-secondary-subtle rounded-circle flex-shrink-0"
                             style="width: 70px; height: 70px;">
                             <b>
-                                <h1 style="font-size: 40px">{{ strtoupper(substr(Auth::user()->username ?? '', 0, 1)) }}</h1>
+                                <h1 style="font-size: 40px">{{ strtoupper(substr(Auth::user()->username ?? '', 0, 1)) }}
+                                </h1>
                             </b>
                         </div>
                         <div>
@@ -434,8 +466,8 @@
                 style="border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
 
                 <!-- Modal Header (Tombol Close) -->
-                <div class="d-flex mb-2">
-                    <p><b>{{ now()->translatedFormat('l, d F Y') }}</b> | {{ now()->format('H:i') }}</p>
+                <div class="d-flex flex-wrap mb-2 gap-2">
+                    <p class="mb-0"><b>{{ now()->translatedFormat('l, d F Y') }}</b> | {{ now()->format('H:i') }}</p>
 
                     <button type="button" class="btn-close d-flex ms-auto shadow-none" data-bs-dismiss="modal"
                         aria-label="Close" style="font-size: 0.9rem;"></button>
@@ -446,7 +478,7 @@
                     @forelse ($pending as $item)
                         <div class="card">
                             <div class="card-body">
-                                <div class="d-flex align-items-center gap-3">
+                                <div class="d-flex flex-wrap align-items-center gap-3">
                                     <i class="bi bi-person-circle fs-1"></i>
 
                                     <div>
@@ -482,6 +514,9 @@
             </div>
         </div>
     </div>
+    @push('style')
+        @vite(['resources/css/home.css'])
+    @endpush
 @endsection
 
 <script>
