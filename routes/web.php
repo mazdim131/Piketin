@@ -8,6 +8,7 @@ use App\Http\Controllers\PiketLogController;
 use App\Http\Controllers\piketScheduleController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RoomController;
+use App\Http\Controllers\SayStudentController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WarningController;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +46,8 @@ Route::middleware(['IsLoggedIn'])->group(function () {
     Route::post('/attendance', [UserController::class, 'attendance'])->name('attendance');
     Route::get('/confirm', [ConfirmController::class, 'confirm'])->name('confirm');
     Route::post('/message', [MessageContactControler::class, 'message'])->name('messageContact');
+    Route::get('/sayStudent', [SayStudentController::class, 'sayStudent'])->name('sayStudent');
+    Route::post('/sayStudent', [SayStudentController::class, 'store'])->name('sayStudent.store');
 
     // route untuk CRUD jadwal piket
     Route::get('/piket-schedule/{id}', [piketScheduleController::class, 'edit'])->name('piketSchedule.edit');

@@ -281,77 +281,77 @@
         <div class="row g-4">
             <div class="col-12 col-md-6 col-xl-4">
                 <div class="piket-stat-card">
-                <div class="piket-stat-header">
-                    <div class="piket-stat-icon bg-primary" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                            class="bi bi-clipboard-fill" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd"
-                                d="M10 1.5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5zm-5 0A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5v1A1.5 1.5 0 0 1 9.5 4h-3A1.5 1.5 0 0 1 5 2.5zm-2 0h1v1A2.5 2.5 0 0 0 6.5 5h3A2.5 2.5 0 0 0 12 2.5v-1h1a2 2 0 0 1 2 2V14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3.5a2 2 0 0 1 2-2" />
-                        </svg>
-                    </div>
-                    <h3 class="piket-stat-title">Total Peringatan</h3>
-                </div>
-
-                <div class="piket-stat-body">
-                    <div class="piket-stat-content">
-                        <div class="piket-stat-value">{{ $total ?? 0 }}</div>
-                        <div class="piket-stat-subtitle">Data real live</div>
+                    <div class="piket-stat-header">
+                        <div class="piket-stat-icon bg-primary" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                class="bi bi-clipboard-fill" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd"
+                                    d="M10 1.5a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5v1a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5zm-5 0A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5v1A1.5 1.5 0 0 1 9.5 4h-3A1.5 1.5 0 0 1 5 2.5zm-2 0h1v1A2.5 2.5 0 0 0 6.5 5h3A2.5 2.5 0 0 0 12 2.5v-1h1a2 2 0 0 1 2 2V14a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3.5a2 2 0 0 1 2-2" />
+                            </svg>
+                        </div>
+                        <h3 class="piket-stat-title">Total Peringatan</h3>
                     </div>
 
-                    <img class="piket-stat-illustration" src="{{ asset('images/Piketin_maskot3.png') }}"
-                        alt="Ilustrasi piket">
+                    <div class="piket-stat-body">
+                        <div class="piket-stat-content">
+                            <div class="piket-stat-value">{{ $total ?? 0 }}</div>
+                            <div class="piket-stat-subtitle">Data real live</div>
+                        </div>
+
+                        <img class="piket-stat-illustration" src="{{ asset('images/Piketin_maskot3.png') }}"
+                            alt="Ilustrasi piket">
+                    </div>
                 </div>
-            </div>
             </div>
 
             <div class="col-12 col-md-6 col-xl-4">
-            <div class="piket-stat-card">
-                <div class="piket-stat-header">
-                    <div class="piket-stat-icon bg-danger" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                            class="bi bi-x-circle-fill" viewBox="0 0 16 16">
-                            <path
-                                d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z" />
-                        </svg>
-                    </div>
-                    <h3 class="piket-stat-title">Belum Lunas</h3>
-                </div>
-
-                <div class="piket-stat-body">
-                    <div class="piket-stat-content">
-                        <div class="piket-stat-value">{{ $belumLunas ?? 0 }}</div>
-                        <div class="piket-stat-subtitle">Data real live</div>
+                <div class="piket-stat-card">
+                    <div class="piket-stat-header">
+                        <div class="piket-stat-icon bg-danger" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                class="bi bi-x-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z" />
+                            </svg>
+                        </div>
+                        <h3 class="piket-stat-title">Belum Lunas</h3>
                     </div>
 
-                    <img class="piket-stat-illustration" src="{{ asset('images/Piketin_maskot3.png') }}"
-                        alt="Ilustrasi piket">
+                    <div class="piket-stat-body">
+                        <div class="piket-stat-content">
+                            <div class="piket-stat-value">{{ $belumLunas ?? 0 }}</div>
+                            <div class="piket-stat-subtitle">Data real live</div>
+                        </div>
+
+                        <img class="piket-stat-illustration" src="{{ asset('images/Piketin_maskot3.png') }}"
+                            alt="Ilustrasi piket">
+                    </div>
                 </div>
-            </div>
             </div>
 
             <div class="col-12 col-md-6 col-xl-4">
-            <div class="piket-stat-card">
-                <div class="piket-stat-header">
-                    <div class="piket-stat-icon bg-success" aria-hidden="true">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                            class="bi bi-check-circle-fill" viewBox="0 0 16 16">
-                            <path
-                                d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
-                        </svg>
-                    </div>
-                    <h3 class="piket-stat-title">Lunas</h3>
-                </div>
-
-                <div class="piket-stat-body">
-                    <div class="piket-stat-content">
-                        <div class="piket-stat-value">{{ $lunas ?? 0 }}</div>
-                        <div class="piket-stat-subtitle">Data real live</div>
+                <div class="piket-stat-card">
+                    <div class="piket-stat-header">
+                        <div class="piket-stat-icon bg-success" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                                class="bi bi-check-circle-fill" viewBox="0 0 16 16">
+                                <path
+                                    d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0m-3.97-3.03a.75.75 0 0 0-1.08.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-.01-1.05z" />
+                            </svg>
+                        </div>
+                        <h3 class="piket-stat-title">Lunas</h3>
                     </div>
 
-                    <img class="piket-stat-illustration" src="{{ asset('images/Piketin_maskot3.png') }}"
-                        alt="Ilustrasi piket">
+                    <div class="piket-stat-body">
+                        <div class="piket-stat-content">
+                            <div class="piket-stat-value">{{ $lunas ?? 0 }}</div>
+                            <div class="piket-stat-subtitle">Data real live</div>
+                        </div>
+
+                        <img class="piket-stat-illustration" src="{{ asset('images/Piketin_maskot3.png') }}"
+                            alt="Ilustrasi piket">
+                    </div>
                 </div>
-            </div>
             </div>
         </div>
 
@@ -359,21 +359,21 @@
             <div class="card-body">
                 <div class="table-responsive">
                     <table class="table" id="warning-log-table">
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>Siswa</th>
-                            <th>Jadwal (Hari / Jobdesk)</th>
-                            <th>Periode Minggu</th>
-                            <th>Status</th>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Siswa</th>
+                                <th>Jadwal (Hari / Jobdesk)</th>
+                                <th>Periode Minggu</th>
+                                <th>Status</th>
 
-                            @if (Auth::check() && Auth::user()->role == 'admin')
-                                <th>Aksi</th>
-                            @endif
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
+                                @if (Auth::check() && Auth::user()->role == 'admin')
+                                    <th>Aksi</th>
+                                @endif
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
                 </div>
             </div>
         </div>

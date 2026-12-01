@@ -20,14 +20,14 @@
         }
 
         .gelombang-sampul {
-        position: absolute;
-        bottom: -1px;
-        left: 0;
-        right: 0;
-        height: 60px;
-        background: #ffffff;
-        clip-path: ellipse(55% 100% at 50% 100%);
-    }
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: #ffffff;
+            clip-path: ellipse(55% 100% at 50% 100%);
+        }
 
         .kepala-profil {
             display: flex;
@@ -285,7 +285,7 @@
             word-break: break-word;
         }
 
-        
+
         @media (max-width: 768px) {
             .kepala-profil {
                 margin-top: -60px;

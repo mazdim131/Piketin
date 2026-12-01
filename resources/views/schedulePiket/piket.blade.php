@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @push('style')
     <style>
@@ -164,9 +164,18 @@
             @endif
 
             @if (Auth::check() && Auth::user()->role == 'admin')
-                <button type="button" class="btn btn-light btn-lg" data-bs-toggle="modal" data-bs-target="#modalTambahSiswa">
-                    <i class="bi bi-plus-circle"></i> Tambah Siswa
-                </button>
+                <div class="d-flex gap-4">
+
+                    <a href="{{ route('sayStudent') }}" class="btn btn-success btn-lg">
+                        <i class="bi bi-person-raised-hand me-1"></i> Sapa Murid
+                    </a>
+
+                    <button type="button" class="btn btn-light btn-lg" data-bs-toggle="modal"
+                        data-bs-target="#modalTambahSiswa">
+                        <i class="bi bi-plus-circle"></i> Tambah Siswa
+                    </button>
+
+                </div>
             @endif
         </div>
 
@@ -180,22 +189,22 @@
             <div class="card-body">
                 <div class="table-responsive">
                     <table id="piket-schedule-table">
-                    <thead>
-                        <tr>
-                            <th style="width: 5%">No</th>
-                            <th>Nama Siswa</th>
-                            <th>Jobdesk</th>
-                            <th>Hari Piket</th>
+                        <thead>
+                            <tr>
+                                <th style="width: 5%">No</th>
+                                <th>Nama Siswa</th>
+                                <th>Jobdesk</th>
+                                <th>Hari Piket</th>
 
-                            @if (Auth::check() && Auth::user()->role == 'admin')
-                                <th>Aksi</th>
-                            @endif
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {{-- isian table --}}
-                    </tbody>
-                </table>
+                                @if (Auth::check() && Auth::user()->role == 'admin')
+                                    <th>Aksi</th>
+                                @endif
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {{-- isian table --}}
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </div>
