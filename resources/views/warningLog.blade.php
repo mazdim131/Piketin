@@ -273,7 +273,7 @@
             @if (Auth::check() && Auth::user()->role == 'admin')
                 <form action="{{ route('warning.evaluate') }}" method="POST" class="d-inline">
                     @csrf
-                    {{-- <button type="submit" class="btn btn-primary btn-sm">Jalankan Evaluasi Mingguan</button> --}}
+                    <button type="submit" class="btn btn-primary btn-sm">Jalankan Evaluasi Mingguan</button>
                 </form>
             @endif
         </div>

@@ -50,7 +50,6 @@ class UserController extends Controller
             'email' => $validate['email'],
             'password' => Hash::make($validate['password']),
             'role' => 'siswa',
-            'id_kelas' => null,
             'id_jadwal_piket' => null,
         ]);
 

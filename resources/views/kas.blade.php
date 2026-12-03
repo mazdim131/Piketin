@@ -6,7 +6,7 @@
             border: 1px solid silver;
         }
 
-        
+
         #kas-table_wrapper .dataTables_length,
         #kas-table_wrapper .dataTables_filter {
             margin-bottom: 14px;
@@ -21,7 +21,7 @@
             gap: 8px;
         }
 
-        
+
         #kas-table_wrapper .dataTables_length select,
         #kas-table_wrapper .dataTables_filter input[type="search"] {
             border: 1px solid #d1d5db;
@@ -40,7 +40,7 @@
             box-shadow: 0 0 0 3px rgba(74, 195, 107, 0.18);
         }
 
-        
+
         #kas-table_wrapper .dataTables_info {
             margin-top: 14px;
             font-size: 13px;
@@ -57,7 +57,7 @@
             padding-top: 0 !important;
         }
 
-        
+
         #kas-table_wrapper .dataTables_paginate .paginate_button {
             display: inline-flex;
             align-items: center;
@@ -82,7 +82,7 @@
             background: #eefbf2 !important;
         }
 
-        
+
         #kas-table_wrapper .dataTables_paginate .paginate_button.current,
         #kas-table_wrapper .dataTables_paginate .paginate_button.current:hover {
             background: #4ac36b !important;
@@ -91,13 +91,13 @@
             font-weight: 600;
         }
 
-        
+
         #kas-table_wrapper .dataTables_paginate .paginate_button.disabled {
             opacity: 0.45;
             cursor: not-allowed !important;
         }
 
-        
+
         .kas-table-wrapper {
             background: #ffffff;
             border: 1px solid #e5e7eb;
@@ -105,7 +105,7 @@
             overflow: hidden;
         }
 
-        
+
         #kas-table.dataTable {
             width: 100% !important;
             margin: 0 !important;
@@ -113,7 +113,7 @@
             border-spacing: 0;
         }
 
-        
+
         #kas-table.dataTable thead th {
             background-color: #4ac36b;
             color: #ffffff;
@@ -124,7 +124,7 @@
             text-align: left;
         }
 
-        
+
         #kas-table.dataTable thead th:first-child {
             border-top-left-radius: 12px;
             text-align: center;
@@ -135,7 +135,7 @@
             border-top-right-radius: 12px;
         }
 
-        
+
         #kas-table.dataTable tbody td {
             padding: 14px 20px;
             font-size: 13.5px;
@@ -145,14 +145,14 @@
             vertical-align: middle;
         }
 
-        
+
         #kas-table.dataTable tbody td:first-child {
             text-align: center;
             font-weight: 700;
             color: #1f2937;
         }
 
-        
+
         #kas-table.dataTable tbody tr:nth-child(even) td {
             background-color: #f4f5f7;
         }
@@ -212,21 +212,23 @@
                 </div>
 
                 <!-- Card 2: Uang Kas Dikeluarkan -->
-                <div class="col-12 col-sm-6 col-xl-3">
-                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
-                        <div class="d-flex align-items-center gap-3">
-                            <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
-                                style="width: 48px; height: 48px; background-color: #E53E3E;">
-                                <i class="bi bi-bag-dash-fill fs-2"></i>
-                            </div>
-                            <div>
-                                <div class="fw-bold text-dark fs-5">- Rp. {{ number_format($totalKeluar, 0, ',', '.') }}
+                @if (Auth::check() && Auth::user()->role == 'admin')
+                    <div class="col-12 col-sm-6 col-xl-3">
+                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
+                            <div class="d-flex align-items-center gap-3">
+                                <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
+                                    style="width: 48px; height: 48px; background-color: #E53E3E;">
+                                    <i class="bi bi-bag-dash-fill fs-2"></i>
                                 </div>
-                                <small class="text-muted">Pengeluaran Uang</small>
+                                <div>
+                                    <div class="fw-bold text-dark fs-5">- Rp. {{ number_format($totalKeluar, 0, ',', '.') }}
+                                    </div>
+                                    <small class="text-muted">Pengeluaran Uang</small>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
+                @endif
 
                 <!-- Card 3: Siswa Iuran Kas -->
                 <div class="col-12 col-sm-6 col-xl-3">
@@ -313,10 +315,16 @@
                                 <form action="{{ route('cashClass.out') }}" method="POST">
                                     @csrf
 
-                                    <label for="username">Dicatat oleh</label><br>
-                                    <input type="hidden" name="id_user" value="{{ Auth::id() }}">
-                                    <input type="text" class="form-control" value="{{ Auth::user()->username }}"
-                                        readonly><br>
+                                    <label for="username">Nama Siswa</label><br>
+                                    <select name="id_user" class="form-select @error('id_user') is-invalid @enderror"
+                                        required>
+                                        <option value="">-- Pilih Siswa --</option>
+                                        @foreach ($siswa ?? [] as $s)
+                                            <option value="{{ $s->id }}" @selected(old('id_user') == $s->id)>
+                                                {{ $s->username }} ({{ $s->nis }})
+                                            </option>
+                                        @endforeach
+                                    </select><br>
 
                                     <label for="note">Keterangan</label><br>
                                     <input type="textarea" class="form-control" name="note"
@@ -369,7 +377,8 @@
                                         <label for="price" class="mb-0 small text-muted">Nominal</label>
                                         <div class="input-group input-group-sm" style="max-width: 150px;">
                                             <span class="input-group-text">Rp</span>
-                                            <input type="number" name="price" id="price" class="form-control" value="5000" min="1000" step="1000">
+                                            <input type="number" name="price" id="price" class="form-control"
+                                                value="5000" min="1000" step="1000">
                                         </div>
                                     </div>
 
@@ -384,20 +393,20 @@
 
                 <div class="table-responsive">
                     <table id="kas-table">
-                    <thead>
-                        <tr>
-                            <th>No</th>
-                            <th>Tanggal</th>
-                            <th>Nama Siswa</th>
-                            <th>Keterangan</th>
-                            <th>Uang Masuk</th>
-                            <th>Uang Keluar</th>
-                            <th>Saldo</th>
-                        </tr>
-                    </thead>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Tanggal</th>
+                                <th>Nama Siswa</th>
+                                <th>Keterangan</th>
+                                <th>Uang Masuk</th>
+                                <th>Uang Keluar</th>
+                                <th>Saldo</th>
+                            </tr>
+                        </thead>
 
-                    <tbody></tbody>
-                </table>
+                        <tbody></tbody>
+                    </table>
                 </div>
 
             </div>
@@ -436,20 +445,26 @@
                                 },
                                 onError: function(result) {
                                     alert('Pembayaran gagal.');
-                                    $button.prop('disabled', false).html('<i class="bi bi-qr-code"></i> Bayar Via QRIS');
+                                    $button.prop('disabled', false).html(
+                                        '<i class="bi bi-qr-code"></i> Bayar Via QRIS'
+                                    );
                                 },
                                 onClose: function() {
-                                    $button.prop('disabled', false).html('<i class="bi bi-qr-code"></i> Bayar Via QRIS');
+                                    $button.prop('disabled', false).html(
+                                        '<i class="bi bi-qr-code"></i> Bayar Via QRIS'
+                                    );
                                 }
                             });
                         } else {
                             alert('Snap token tidak ditemukan.');
-                            $button.prop('disabled', false).html('<i class="bi bi-qr-code"></i> Bayar Via QRIS');
+                            $button.prop('disabled', false).html(
+                                '<i class="bi bi-qr-code"></i> Bayar Via QRIS');
                         }
                     },
                     error: function(xhr) {
                         alert(xhr.responseJSON?.message || 'Gagal membuat pembayaran.');
-                        $button.prop('disabled', false).html('<i class="bi bi-qr-code"></i> Bayar Via QRIS');
+                        $button.prop('disabled', false).html(
+                            '<i class="bi bi-qr-code"></i> Bayar Via QRIS');
                     }
                 });
             });

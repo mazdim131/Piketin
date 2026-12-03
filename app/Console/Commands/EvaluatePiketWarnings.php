@@ -81,8 +81,6 @@ class EvaluatePiketWarnings extends Command
             $created++;
         }
 
-        $this->info("Evaluasi selesai. Peringatan dibuat: {$created}, dilewati: {$skipped}.");
-
         return self::SUCCESS;
     }
 }

@@ -8,6 +8,7 @@ use App\Models\TransaksiKasKeluar;
 use App\Models\TransaksiKasMasuk;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
@@ -20,7 +21,7 @@ class CashClassController extends Controller
         $validated = $request->validate([
             'id_user' => ['required', 'exists:ms_user,id'],
             'note' => ['nullable', 'string'],
-            'priceIn' => ['required', 'numeric', 'min:0'],
+            'priceIn' => ['required', 'numeric', 'min:0.01'],
         ]);
 
         $siswa = User::findOrFail($validated['id_user']);
@@ -56,17 +57,23 @@ class CashClassController extends Controller
         ]);
 
         DB::transaction(function () use ($validated) {
+            $saldo = (float) (TotalKas::lockForUpdate()->latest('id')->value('jumlah_total_kas') ?? 0);
+
+            if ((float) $validated['priceOut'] > $saldo) {
+                throw ValidationException::withMessages([
+                    'priceOut' => ['Nominal pengeluaran tidak boleh melebihi saldo kas yang tersedia.'],
+                ]);
+            }
+
             $trx = TransaksiKasKeluar::create([
                 'id_user' => Auth::id(),
                 'nominal_keluar' => $validated['priceOut'],
                 'note' => $validated['note'],
             ]);
 
-            $lastTotal = (float) (TotalKas::lockForUpdate()->latest('id')->value('jumlah_total_kas') ?? 0);
-
             TotalKas::create([
                 'id_transaksi_keluar' => $trx->id,
-                'jumlah_total_kas' => $lastTotal - (float) $validated['priceOut'],
+                'jumlah_total_kas' => $saldo - (float) $validated['priceOut'],
             ]);
         });
 
@@ -77,16 +84,8 @@ class CashClassController extends Controller
 
     public function totalKas(Request $request)
     {
-        $userId = Auth::id();
-        $isAdmin = Auth::user()?->role === 'admin';
-
         $masukQuery = TransaksiKasMasuk::with('user');
         $keluarQuery = TransaksiKasKeluar::with('user');
-
-        if (! $isAdmin) {
-            $masukQuery->where('id_user', $userId);
-            $keluarQuery->where('id_user', $userId);
-        }
 
         $masuk = $masukQuery->get()->map(function ($item) {
             $item->jenis = 'masuk';
