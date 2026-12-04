@@ -25,7 +25,7 @@ class SayStudentController extends Controller
             return DataTables::of($query)
                 ->addIndexColumn()
                 ->addColumn('username', function ($row) {
-                    return $row->user->username ?? 'Unknown';
+                    return $row->user?->full_name ?? 'Unknown';
                 })
                 ->addColumn('method', function ($row) {
                     return $row->method;
@@ -46,7 +46,8 @@ class SayStudentController extends Controller
             $siswa = User::query()
                 ->when($roomId, fn ($q) => $q->where('room_id', $roomId))
                 ->where('role', 'siswa')
-                ->orderBy('username')
+                ->orderBy('firstName')
+                ->orderBy('lastName')
                 ->get();
         }
 

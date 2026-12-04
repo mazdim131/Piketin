@@ -175,13 +175,18 @@
                         <i class="bi bi-plus-circle"></i> Tambah Siswa
                     </button>
 
+                    <button type="button" class="btn btn-outline-success btn-lg" data-bs-toggle="modal"
+                        data-bs-target="#modalTambahJobdesk">
+                        <i class="bi bi-briefcase"></i> Tambah Jobdesk
+                    </button>
+
                 </div>
             @endif
         </div>
 
         @if (session('success'))
             <div class="alert alert-success">
-                {{ session('success') }};
+                {{ session('success') }}
             </div>
         @endif
 
@@ -253,8 +258,9 @@
                         <div class="mb-3">
                             <label class="form-label fw-semibold">Jobdesk</label>
                             <select name="jobdesk" class="form-select @error('jobdesk') is-invalid @enderror" required>
-                                @foreach (['Menyapu', 'Mengepel', 'Lap Kaca'] as $j)
-                                    <option value="{{ $j }}" @selected(old('jobdesk') == $j)>{{ $j }}
+                                <option value="">-- Pilih Jobdesk --</option>
+                                @foreach ($jobdesks ?? [] as $j)
+                                    <option value="{{ $j->name }}" @selected(old('jobdesk') == $j->name)>{{ $j->name }}
                                     </option>
                                 @endforeach
                             </select>
@@ -308,10 +314,42 @@
                         <div class="mb-3">
                             <label class="form-label fw-semibold">Jobdesk</label>
                             <select name="jobdesk" class="form-select" required>
-                                @foreach (['Menyapu', 'Mengepel', 'Lap Kaca'] as $j)
-                                    <option value="{{ $j }}">{{ $j }}</option>
+                                <option value="">-- Pilih Jobdesk --</option>
+                                @foreach ($jobdesks ?? [] as $j)
+                                    <option value="{{ $j->name }}">{{ $j->name }}</option>
                                 @endforeach
                             </select>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3 mt-4">
+                        <button type="button" class="btn btn-light w-50 btn-lg" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-success w-50 btn-lg">Simpan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalTambahJobdesk" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 p-5" style="border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15);">
+                <div class="d-flex flex-wrap justify-content-between align-items-start mb-3 gap-2">
+                    <div>
+                        <h4 class="modal-title fw-bold mb-1">Tambah Jobdesk</h4>
+                        <p class="text-secondary mb-0 small">Tambahkan jenis jobdesk baru untuk jadwal piket.</p>
+                    </div>
+                    <button type="button" class="btn-close shadow-none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form action="{{ route('jobdesk.store') }}" method="POST">
+                    @csrf
+                    <div class="modal-body p-0">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Nama Jobdesk</label>
+                            <input type="text" name="name" class="form-control @error('name') is-invalid @enderror"
+                                value="{{ old('name') }}" placeholder="Contoh: Menghapus Papan Tulis" required>
+                            @error('name')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
                         </div>
                     </div>
                     <div class="d-flex gap-3 mt-4">
@@ -385,6 +423,10 @@
                 modal.find('select[name="day"]').val(button.attr('data-day'));
                 modal.find('select[name="jobdesk"]').val(button.attr('data-jobdesk'));
             });
+
+            @if ($errors->has('name'))
+                new bootstrap.Modal(document.getElementById('modalTambahJobdesk')).show();
+            @endif
         });
     </script>
 @endpush

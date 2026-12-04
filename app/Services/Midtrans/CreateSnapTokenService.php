@@ -37,7 +37,7 @@ class CreateSnapTokenService extends Midtrans
             ],
 
             'customer_details' => [
-                'first_name' => $user?->username,
+                'first_name' => $user?->firstName ?? $user?->username ?? '-',
                 'email' => $user?->email,
             ],
         ];

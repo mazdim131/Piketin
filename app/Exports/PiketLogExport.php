@@ -36,7 +36,7 @@ class PiketLogExport implements FromCollection, WithColumnWidths, WithHeadings, 
     public function map($item): array
     {
         return [
-            $item->user->username ?? 'Tidak dikenali',
+            $item->user?->full_name ?? 'Tidak dikenali',
             $item->status,
             $item->created_at ? $item->created_at->format('d-m-Y') : '-',
             $item->created_at ? $item->created_at->format('H:i') : '-',

@@ -19,13 +19,14 @@
             padding: 1.5rem 2rem 1rem 2rem;
         }
 
-        
+
         .custom-input {
             border: 1.5px solid #059669 !important;
             border-radius: 10px !important;
             padding: 0.6rem 1rem;
             font-size: 0.875rem;
             color: #333;
+            height: 45navpx;
         }
 
         .custom-input::placeholder {
@@ -38,7 +39,7 @@
             border-color: #059669 !important;
         }
 
-        
+
         .custom-checkbox {
             border: 1.5px solid #059669 !important;
             border-radius: 4px;
@@ -50,7 +51,7 @@
             border-color: #059669 !important;
         }
 
-        
+
         .banner-card {
             background-color: #059669;
             border-radius: 24px;
@@ -101,13 +102,32 @@
                         </div>
 
                         <div class="mb-3">
-                            <label for="username"
-                                class="form-label fw-semibold text-dark small mb-1 d-flex align-items-center gap-2">
-                                <i class="bi bi-person text-dark fs-6"></i> Username
-                            </label>
-                            <input type="text" id="username" name="username"
-                                class="form-control custom-input @error('username') is-invalid @enderror"
-                                placeholder="Masukkan Username" autocomplete="off" value="{{ old('username') }}" required>
+
+                            <div class="d-flex gap-3">
+
+                                <div class="d-col w-100">
+                                    <label for="username"
+                                        class="form-label fw-semibold text-dark small mb-1 d-flex align-items-center gap-2">
+                                        <i class="bi bi-person text-dark fs-6"></i> Nama Awal
+                                    </label>
+                                    <input type="text" id="firstName" name="firstName"
+                                        class="form-control custom-input @error('firstName') is-invalid @enderror"
+                                        placeholder="Masukkan Nama" autocomplete="off" value="{{ old('firstName') }}"
+                                        required>
+                                </div>
+
+                                <div class="d-col w-100">
+                                    <label for="username"
+                                        class="form-label fw-semibold text-dark small mb-1 d-flex align-items-center gap-2">
+                                        <i class="bi bi-person text-dark fs-6"></i> Nama Akhir
+                                    </label>
+                                    <input type="text" id="lastName" name="lastName"
+                                        class="form-control custom-input @error('lastName') is-invalid @enderror"
+                                        placeholder="Masukkan Nama" autocomplete="off" value="{{ old('lastName') }}"
+                                        required>
+                                </div>
+
+                            </div>
                         </div>
 
                         <div class="mb-3">
@@ -164,7 +184,7 @@
                                 style="font-size: 0.78rem;">Butuh Bantuan?</a>
                         </div>
 
-                        <button type="submit" class="btn btn-success w-100 mb-3">
+                        <button type="submit" class="btn btn-success w-100 mb-3" style="height: 45px">
                             Daftar
                         </button>
                     </form>

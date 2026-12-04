@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['nis', 'username', 'email', 'password', 'role', 'id_kelas', 'id_jadwal_piket', 'room_id'])]
+#[Fillable(['nis', 'firstName', 'lastName', 'username', 'email', 'password', 'role', 'id_kelas', 'id_jadwal_piket', 'room_id'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -56,5 +56,12 @@ class User extends Authenticatable
     public function room(): BelongsTo
     {
         return $this->belongsTo(Room::class, 'room_id');
+    }
+
+    public function getFullNameAttribute(): string
+    {
+        $fullName = trim(($this->firstName ?? '').' '.($this->lastName ?? ''));
+
+        return $fullName !== '' ? $fullName : ($this->username ?? '-');
     }
 }

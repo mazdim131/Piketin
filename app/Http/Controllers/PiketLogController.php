@@ -25,7 +25,7 @@ class PiketLogController extends Controller
             $table = DataTables::of($absensi)
                 ->addIndexColumn()
                 ->addColumn('username', function ($row) {
-                    return $row->user->username ?? 'Unknown';
+                    return $row->user?->full_name ?? 'Unknown';
                 })
                 ->addColumn('jobdesk', function ($row) {
                     return $row->user?->JadwalPiket?->jobdesk ?? '-';

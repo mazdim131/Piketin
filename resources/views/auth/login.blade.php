@@ -19,14 +19,14 @@
             padding: 1.5rem 2rem 1rem 2rem;
         }
 
-        
+
         .custom-input {
             border: 1.5px solid #059669 !important;
             border-radius: 10px !important;
             padding: 0.6rem 1rem;
             font-size: 0.875rem;
             color: #333;
-            height: 40px
+            height: 50px
         }
 
         .custom-input::placeholder {
@@ -39,7 +39,7 @@
             border-color: #059669 !important;
         }
 
-        
+
         .custom-checkbox {
             border: 1.5px solid #059669 !important;
             border-radius: 4px;
@@ -51,7 +51,7 @@
             border-color: #059669 !important;
         }
 
-        
+
         .banner-card {
             background-color: #059669;
             border-radius: 24px;
@@ -172,7 +172,7 @@
                                 style="font-size: 0.78rem;">Butuh Bantuan?</a>
                         </div>
 
-                        <button type="submit" class="btn btn-success w-100 mb-3 rounded-3 btn-lg">
+                        <button type="submit" class="btn btn-success w-100 mb-3 rounded-3 btn-lg" style="height: 50px;">
                             Masuk
                         </button>
                     </form>

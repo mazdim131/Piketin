@@ -8,9 +8,9 @@ use App\Models\TransaksiKasKeluar;
 use App\Models\TransaksiKasMasuk;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 use Maatwebsite\Excel\Facades\Excel;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -106,7 +106,7 @@ class CashClassController extends Controller
                 return $row->created_at;
             })
             ->addColumn('username', function ($row) {
-                return $row->user->username ?? '-';
+                return $row->user?->full_name ?? '-';
             })
             ->addColumn('note', function ($row) {
                 return $row->note ?? '-';

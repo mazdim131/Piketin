@@ -51,9 +51,9 @@
         <div class="col-12 col-md-4 text-center text-md-start">
             <div class="d-flex align-items-center justify-content-center justify-content-md-start gap-2">
                 <img src="{{ asset('images/Piketin_logo.png') }}" alt="Piketin" style="height: 40px;">
-                <h2 class="mb-0 fw-bold" style="letter-spacing: -0.5px;">Piketin</h2>
+                <h2 class="mb-0 fw-bold" style="letter-spacing: -0.5px;">Piko</h2>
             </div>
-            <p class="mt-3 mb-0 small opacity-75">Aplikasi manajemen piket dan kas kelas yang rapi, cepat, dan tertata.
+            <p class="mt-3 mb-0 small opacity-75">Aplikasi manajemen kelas yang rapi, cepat, dan tertata.
             </p>
         </div>
 
@@ -77,7 +77,7 @@
     <hr class="my-4" style="border-color: rgba(255,255,255,0.3);">
 
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small opacity-90">
-        <p class="mb-0">© 2026 Piketin. All rights reserved.</p>
+        <p class="mb-0">© 2026 Piko. All rights reserved.</p>
         <p class="mb-0">Dimas Hadi Syandana | PPLG Xi-3 | Cicurug 4</p>
     </div>
 </footer>
@@ -125,7 +125,7 @@
                     </button>
                 </form>
             </div>
-            
+
         </div>
     </div>
 </div>

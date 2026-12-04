@@ -363,12 +363,13 @@
 
             <div class="kepala-profil">
                 <div class="avatar-profil">
-                    <span>{{ strtoupper(substr($user->username ?? 'S', 0, 1)) }}</span>
+                    @php($namaLengkap = trim(($user->firstName ?? '') . ' ' . ($user->lastName ?? '')) ?: ($user->username ?? 'S'))
+                    <span>{{ strtoupper(substr($namaLengkap, 0, 1)) }}</span>
                     <span class="status-online" title="Aktif"></span>
                 </div>
 
                 <div class="info-utama">
-                    <h1 class="nama-profil">{{ $user->username }}</h1>
+                    <h1 class="nama-profil">{{ trim(($user->firstName ?? '') . ' ' . ($user->lastName ?? '')) ?: ($user->username ?? '-') }}</h1>
                     <div class="meta-profil">
                         <span class="lencana-peran">
                             <i class="bi bi-shield-check"></i>
@@ -427,7 +428,7 @@
                         <div class="ikon-detail"><i class="bi bi-person"></i></div>
                         <div class="konten-detail">
                             <span class="label-detail">Nama Lengkap</span>
-                            <span class="nilai-detail">{{ $user->username }}</span>
+                            <span class="nilai-detail">{{ trim(($user->firstName ?? '') . ' ' . ($user->lastName ?? '')) ?: ($user->username ?? '-') }}</span>
                         </div>
                     </div>
                     <div class="baris-detail">

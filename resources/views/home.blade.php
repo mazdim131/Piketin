@@ -198,7 +198,7 @@
                                 <div class="card-body p-0 d-flex flex-column justify-content-between h-100">
                                     <div>
                                         <h4 class="fw-bold text-dark mb-1">Pendataan</h4>
-                                        <p class="text-muted small">Pendataan tugas piket masing-masing siswa</p>
+                                        <p class="text-muted small">Atuh pendataan piket dan sapa warga</p>
                                     </div>
                                     <div class="d-flex align-items-end justify-content-between mt-4">
                                         <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Piko"

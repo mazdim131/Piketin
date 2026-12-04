@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Exports\PiketLogExport;
 use App\Models\AbsensiPiket;
+use App\Models\Jobdesk;
 use App\Models\PayKas;
 use App\Models\RiwayatPiket;
 use App\Models\Room;
@@ -26,14 +27,18 @@ class UserController extends Controller
     {
         $validate = $request->validate([
             'nis' => ['required'],
-            'username' => ['required', 'min:3', 'unique:ms_user,username'],
+            'firstName' => ['required', 'min:3', 'unique:ms_user,firstName'],
+            'lastName' => ['required', 'min:3', 'unique:ms_user,lastName'],
             'email' => ['required', 'email:rfc', 'unique:ms_user,email'],
             'password' => ['required', 'min:8', 'max:20', 'confirmed', Password::min(8)->max(20)],
             'password_confirmation' => ['required'],
         ], [
-            'username.required' => 'Username wajib diisi!',
-            'username.min' => 'Username minimal 3 karakter',
-            'username.unique' => 'Username sudah terdaftar',
+            'firstName.required' => 'Nama awal wajib diisi!',
+            'firstName.min' => 'Nama awal minimal 3 karakter',
+            'firstName.unique' => 'Nama awal sudah terdaftar',
+            'lastName.required' => 'Nama akhir wajib diisi!',
+            'lastName.min' => 'Nama akhir minimal 3 karakter',
+            'lastName.unique' => 'Nama akhir sudah terdaftar',
             'email.required' => 'Email wajib diisi!',
             'email.unique' => 'Email yang diinput sudah terdaftar',
             'email.email' => 'Format email tidak valid',
@@ -46,7 +51,8 @@ class UserController extends Controller
 
         $createAccount = User::create([
             'nis' => $validate['nis'],
-            'username' => $validate['username'],
+            'firstName' => $validate['firstName'],
+            'lastName' => $validate['lastName'],
             'email' => $validate['email'],
             'password' => Hash::make($validate['password']),
             'role' => 'siswa',
@@ -159,7 +165,8 @@ class UserController extends Controller
         $hadir = $absensiHadir->map(function ($item) {
             return [
                 'id' => $item->id,
-                'username' => $item->user->username ?? 'Unknown',
+                'firstName' => $item->user->firstName ?? 'Unknown',
+                'lastName' => $item->user->lastName ?? 'Unknown',
                 'jobdesk' => $item->user?->JadwalPiket?->jobdesk ?? '-',
             ];
         });
@@ -167,7 +174,8 @@ class UserController extends Controller
         $pending = $absensiPending->map(function ($item) {
             return [
                 'id' => $item->id,
-                'username' => $item->user->username ?? 'Unknown',
+                'firstName' => $item->user->firstName ?? 'Unknown',
+                'lastName' => $item->user->lastName ?? 'Unknown',
                 'jobdesk' => $item->user?->JadwalPiket?->jobdesk ?? '-',
             ];
         });
@@ -177,25 +185,23 @@ class UserController extends Controller
         $siswa = User::query()
             ->when($roomId, fn ($query) => $query->where('room_id', $roomId))
             ->where('role', 'siswa')
-            ->orderBy('username')
+            ->orderBy('firstName')
             ->get();
 
-        if (Auth::user()?->role === 'siswa') {
-            $totalMasuk = (float) TransaksiKasMasuk::where('id_user', Auth::id())->sum('nominal_masuk');
-            $totalKeluar = (float) TransaksiKasKeluar::where('id_user', Auth::id())->sum('nominal_keluar');
-        } else {
-            $totalMasuk = (float) TransaksiKasMasuk::sum('nominal_masuk');
-            $totalKeluar = (float) TransaksiKasKeluar::sum('nominal_keluar');
-        }
+        $siswaIds = $siswa->pluck('id');
+        $kasUserIds = $roomId
+            ? User::where('room_id', $roomId)->pluck('id')
+            : $siswaIds;
+
+        $totalMasuk = (float) TransaksiKasMasuk::whereIn('id_user', $kasUserIds)->sum('nominal_masuk');
+        $totalKeluar = (float) TransaksiKasKeluar::whereIn('id_user', $kasUserIds)->sum('nominal_keluar');
 
         $totalSiswa = $siswa->count();
-        $siswaSudahBayar = TransaksiKasMasuk::whereIn('id_user', $siswa->pluck('id'))
+        $siswaSudahBayar = TransaksiKasMasuk::whereIn('id_user', $siswaIds)
             ->where('created_at', '>=', now()->startOfWeek(Carbon::MONDAY))
             ->distinct('id_user')
             ->count('id_user');
         $siswaBelumBayar = max(0, $totalSiswa - $siswaSudahBayar);
-
-        $siswaIds = $siswa->pluck('id');
 
         $hadirToday = AbsensiPiket::whereIn('id_user', $siswaIds)
             ->where('status', 'Hadir')
@@ -243,10 +249,13 @@ class UserController extends Controller
         $siswa = User::query()
             ->when($roomId, fn ($query) => $query->where('room_id', $roomId))
             ->where('role', 'siswa')
-            ->orderBy('username')
+            ->orderBy('firstName')
+            ->orderBy('lastName')
             ->get();
 
-        return view('schedulePiket.piket', compact('siswa'));
+        $jobdesks = Jobdesk::query()->orderBy('name')->get();
+
+        return view('schedulePiket.piket', compact('siswa', 'jobdesks'));
     }
 
     public function piketData()
@@ -257,7 +266,7 @@ class UserController extends Controller
         return DataTables::of($absensi)
             ->addIndexColumn()
             ->addColumn('username', function ($row) {
-                return $row->user->username ?? 'Unknown';
+                return $row->user?->full_name ?? 'Unknown';
             })
             ->addColumn('hari', function ($row) {
                 return $row->user->JadwalPiket->day ?? '-';
@@ -323,27 +332,58 @@ class UserController extends Controller
         $siswa = User::query()
             ->when($roomId, fn ($query) => $query->where('room_id', $roomId))
             ->where('role', 'siswa')
-            ->orderBy('username')
+            ->orderBy('firstName')
+            ->orderBy('lastName')
             ->get();
 
         $totalKas = (float) (TotalKas::latest('id')->value('jumlah_total_kas') ?? 0);
 
-        if (Auth::user()?->role === 'siswa') {
-            $totalMasuk = (float) TransaksiKasMasuk::where('id_user', Auth::id())->sum('nominal_masuk');
-            $totalKeluar = (float) TransaksiKasKeluar::where('id_user', Auth::id())->sum('nominal_keluar');
-        } else {
-            $totalMasuk = (float) TransaksiKasMasuk::sum('nominal_masuk');
-            $totalKeluar = (float) TransaksiKasKeluar::sum('nominal_keluar');
-        }
+        $siswaIds = $siswa->pluck('id');
+        $kasUserIds = $roomId
+            ? User::where('room_id', $roomId)->pluck('id')
+            : $siswaIds;
+
+        $totalMasuk = (float) TransaksiKasMasuk::whereIn('id_user', $kasUserIds)->sum('nominal_masuk');
+        $totalKeluar = (float) TransaksiKasKeluar::whereIn('id_user', $kasUserIds)->sum('nominal_keluar');
 
         $totalSiswa = $siswa->count();
-        $siswaSudahBayar = TransaksiKasMasuk::whereIn('id_user', $siswa->pluck('id'))
+        $siswaSudahBayar = TransaksiKasMasuk::whereIn('id_user', $siswaIds)
             ->where('created_at', '>=', now()->startOfWeek(Carbon::MONDAY))
             ->distinct('id_user')
             ->count('id_user');
         $siswaBelumBayar = max(0, $totalSiswa - $siswaSudahBayar);
 
-        return view('kas', compact('siswa', 'totalKas', 'totalMasuk', 'totalKeluar', 'totalSiswa', 'siswaSudahBayar', 'siswaBelumBayar'));
+        $rekapMasuk = TransaksiKasMasuk::whereIn('id_user', $kasUserIds)
+            ->selectRaw('YEAR(created_at) as tahun, MONTH(created_at) as bulan, SUM(nominal_masuk) as total')
+            ->groupBy('tahun', 'bulan')
+            ->get()
+            ->keyBy(fn ($row) => $row->tahun.'-'.$row->bulan);
+
+        $rekapKeluar = TransaksiKasKeluar::whereIn('id_user', $kasUserIds)
+            ->selectRaw('YEAR(created_at) as tahun, MONTH(created_at) as bulan, SUM(nominal_keluar) as total')
+            ->groupBy('tahun', 'bulan')
+            ->get()
+            ->keyBy(fn ($row) => $row->tahun.'-'.$row->bulan);
+
+        $rekapBulanan = $rekapMasuk->keys()
+            ->merge($rekapKeluar->keys())
+            ->unique()
+            ->sortDesc()
+            ->map(function ($key) use ($rekapMasuk, $rekapKeluar) {
+                [$tahun, $bulan] = explode('-', $key);
+                $masuk = (float) ($rekapMasuk->get($key)->total ?? 0);
+                $keluar = (float) ($rekapKeluar->get($key)->total ?? 0);
+
+                return [
+                    'label' => Carbon::create((int) $tahun, (int) $bulan, 1)->translatedFormat('F Y'),
+                    'masuk' => $masuk,
+                    'keluar' => $keluar,
+                    'selisih' => $masuk - $keluar,
+                ];
+            })
+            ->values();
+
+        return view('kas', compact('siswa', 'totalKas', 'totalMasuk', 'totalKeluar', 'totalSiswa', 'siswaSudahBayar', 'siswaBelumBayar', 'rekapBulanan'));
     }
 
     public function payKas()

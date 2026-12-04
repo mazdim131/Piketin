@@ -121,20 +121,19 @@
 
         <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-4 mb-5">
             <div>
-                <h1 class="judul-tentang">PIKETIN</h1>
+                <h1 class="judul-tentang">PIKO</h1>
             </div>
 
             <div class="tagline-tentang">
-                <p class="mb-0">Solusi cerdas pendataan piket kelas<br>hadir untuk efisiensi waktu dan keakuratan data
-                    absensi.</p>
+                <p class="mb-0">Solusi cerdas pendataan menejemen kelas<br>hadir untuk efisiensi waktu dan keakuratan data.</p>
             </div>
         </div>
 
         <div class="kotak-hijau-tentang mb-5">
             <div class="row align-items-center g-4">
                 <div class="col-12 col-lg-7">
-                    <h2 class="fw-bold mb-2">Tentang PIKETIN</h2>
-                    <p class="mb-0 opacity-90">PIKETIN adalah aplikasi pendataan piket kelas yang membantu siswa dan guru
+                    <h2 class="fw-bold mb-2">Tentang PIKO</h2>
+                    <p class="mb-0 opacity-90">PIKO adalah aplikasi pendataan menejemen kelas yang membantu siswa dan guru
                         dalam mengelola jadwal, riwayat, dan absensi piket secara terstruktur. Dengan tampilan yang
                         sederhana dan fitur yang lengkap, proses piket menjadi lebih tertib, transparan, dan mudah dipantau.
                     </p>
@@ -148,7 +147,7 @@
 
         <div class="mb-4">
             <h3 class="judul-bagian-tentang fw-bold text-dark">Fitur Utama</h3>
-            <p class="text-muted mb-4">Berbagai fitur yang dirancang untuk mendukung kegiatan piket kelas.</p>
+            <p class="text-muted mb-4">Berbagai fitur yang dirancang untuk efisiesi menejemen kelas.</p>
             <div class="row g-4">
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="kartu-tentang h-100 d-flex gap-3">
@@ -210,9 +209,8 @@
         <div class="kotak-hijau-tentang">
             <div class="row align-items-center g-4">
                 <div class="col-12 col-lg-8">
-                    <h2 class="fw-bold mb-2 mt-2">Mulai gunakan PIKETIN</h2>
-                    <p class="mb-0 opacity-90">Tingkatkan kedisiplinan dan kerapian piket kelas dengan PIKETIN. Login
-                        sekarang untuk mulai mencatat kegiatan piket harian.</p>
+                    <h2 class="fw-bold mb-2 mt-2">Mulai gunakan PIKO</h2>
+                    <p class="mb-0 opacity-90">Tingkatkan kedisiplinan dan kerapihan menejemen kelas dengan PIKO.</p>
                 </div>
                 <div class="d-flex col-12 col-lg-4 justify-content-end ms-auto text-lg-end">
                     <img src="{{ asset('images/Piketin_maskot2.png') }}" alt="Maskot PIKETIN" class="mascot-tentang"

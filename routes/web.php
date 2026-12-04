@@ -55,6 +55,7 @@ Route::middleware(['IsLoggedIn'])->group(function () {
     Route::delete('/piket-schedule/{id}', [piketScheduleController::class, 'destroy'])->name('piketSchedule.destroy');
     Route::get('/piket-schedule', [piketScheduleController::class, 'index'])->name('piketSchedule.index');
     Route::post('/piket-schedule', [piketScheduleController::class, 'store'])->name('piketSchedule.store');
+    Route::post('/jobdesk', [piketScheduleController::class, 'storeJobdesk'])->name('jobdesk.store');
 
     // route untuk kas kelas
     Route::post('/cash-class-out', [CashClassController::class, 'pengeluaran'])->name('cashClass.out');

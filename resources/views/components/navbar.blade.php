@@ -3,7 +3,7 @@
         <div class="piketin-navbar-inner">
             <a href="{{ route('home') }}" class="piketin-logo">
                 <span class="logo-p"><img src="{{ asset('images/Piketin_logo.png') }}" alt=""></span>
-                <span class="logo-text">IKETIN</span>
+                <span class="logo-text">IKO</span>
             </a>
 
             <ul class="piketin-menu">
@@ -35,7 +35,7 @@
                         <i>
                             <a href="{{ route('profile') }}" class="text-decoration-none" style="color: black">halo,
                                 <b>
-                                    {{ auth()->user()->username ?? 'Siswa' }}
+                                    {{ auth()->user()->firstName ?? \Illuminate\Support\Str::before(auth()->user()->username ?? 'Siswa', ' ') }}
                                 </b>
                             </a>
                         </i>

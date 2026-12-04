@@ -273,7 +273,7 @@
             @if (Auth::check() && Auth::user()->role == 'admin')
                 <form action="{{ route('warning.evaluate') }}" method="POST" class="d-inline">
                     @csrf
-                    <button type="submit" class="btn btn-primary btn-sm">Jalankan Evaluasi Mingguan</button>
+                    {{-- <button type="submit" class="btn btn-primary btn-sm">Jalankan Evaluasi Mingguan</button> --}}
                 </form>
             @endif
         </div>
@@ -365,7 +365,10 @@
                                 <th>Siswa</th>
                                 <th>Jadwal (Hari / Jobdesk)</th>
                                 <th>Periode Minggu</th>
-                                <th>Status</th>
+
+                                @if (Auth::check() && Auth::user()->role == 'siswa')
+                                    <th>Status</th>
+                                @endif
 
                                 @if (Auth::check() && Auth::user()->role == 'admin')
                                     <th>Aksi</th>
@@ -418,10 +421,13 @@
                         orderable: false,
                         searchable: false
                     },
-                    {
-                        data: 'status',
-                        name: 'status'
-                    },
+
+                    @if (Auth::check() && Auth::user()->role == 'siswa')
+                        {
+                            data: 'status',
+                            name: 'status'
+                        },
+                    @endif
 
                     @if (Auth::check() && Auth::user()->role == 'admin')
                         {

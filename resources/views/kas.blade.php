@@ -6,6 +6,17 @@
             border: 1px solid silver;
         }
 
+        .form-select {
+            margin-top: 5px;
+            border-radius: 15px;
+            height: 45px;
+        }
+
+        .form-control {
+            margin-top: 5px;
+            border-radius: 15px;
+            height: 45px;
+        }
 
         #kas-table_wrapper .dataTables_length,
         #kas-table_wrapper .dataTables_filter {
@@ -212,23 +223,21 @@
                 </div>
 
                 <!-- Card 2: Uang Kas Dikeluarkan -->
-                @if (Auth::check() && Auth::user()->role == 'admin')
-                    <div class="col-12 col-sm-6 col-xl-3">
-                        <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
-                            <div class="d-flex align-items-center gap-3">
-                                <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
-                                    style="width: 48px; height: 48px; background-color: #E53E3E;">
-                                    <i class="bi bi-bag-dash-fill fs-2"></i>
+                <div class="col-12 col-sm-6 col-xl-3">
+                    <div class="card border border-light-subtle rounded-4 p-3 bg-white h-100">
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="rounded-3 d-flex align-items-center justify-content-center text-white flex-shrink-0"
+                                style="width: 48px; height: 48px; background-color: #E53E3E;">
+                                <i class="bi bi-bag-dash-fill fs-2"></i>
+                            </div>
+                            <div>
+                                <div class="fw-bold text-dark fs-5">- Rp. {{ number_format($totalKeluar, 0, ',', '.') }}
                                 </div>
-                                <div>
-                                    <div class="fw-bold text-dark fs-5">- Rp. {{ number_format($totalKeluar, 0, ',', '.') }}
-                                    </div>
-                                    <small class="text-muted">Pengeluaran Uang</small>
-                                </div>
+                                <small class="text-muted">Pengeluaran Uang</small>
                             </div>
                         </div>
                     </div>
-                @endif
+                </div>
 
                 <!-- Card 3: Siswa Iuran Kas -->
                 <div class="col-12 col-sm-6 col-xl-3">
@@ -295,11 +304,11 @@
                                         placeholder="Contoh: Kas kelas"><br>
 
                                     <label for="priceIn">Nominal Uang Masuk</label><br>
-                                    <input type="number" class="form-control border-success" name="priceIn"
+                                    <input type="number" class="form-control" name="priceIn"
                                         placeholder="Masukkan nominal uang"><br>
 
                                     <button type="submit" class="btn btn-success w-100 btn-lg"
-                                        name="btn">Simpan</button>
+                                        name="btn" style="height: 50px; border-radius: 15px;">Simpan</button>
                                 </form>
 
                             </div>
@@ -331,11 +340,11 @@
                                         placeholder="Contoh: Kas kelas"><br>
 
                                     <label for="priceOut">Nominal Uang Keluar</label><br>
-                                    <input type="number" class="form-control border-danger" name="priceOut"
+                                    <input type="number" class="form-control" name="priceOut"
                                         placeholder="Masukkan nominal uang"><br>
 
                                     <button type="submit" class="btn btn-danger w-100 btn-lg"
-                                        name="btn">Simpan</button>
+                                        name="btn" style="height: 50px; border-radius: 15px;">Simpan</button>
                                 </form>
 
                             </div>
@@ -346,6 +355,44 @@
 
             </div>
         @endif
+
+        <div class="container w-100 mt-5">
+            <div class="card-table container rounded-4 p-5">
+                <div class="card-header mb-4">
+                    <h3>Rekap Kas Bulanan</h3>
+                    <p>Ringkasan pemasukan dan pengeluaran kas per bulan</p>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Bulan</th>
+                                <th>Pemasukan</th>
+                                <th>Pengeluaran</th>
+                                <th>Selisih</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @forelse ($rekapBulanan ?? [] as $rekap)
+                                <tr>
+                                    <td>{{ $rekap['label'] }}</td>
+                                    <td class="text-success fw-semibold">+Rp {{ number_format($rekap['masuk'], 0, ',', '.') }}</td>
+                                    <td class="text-danger fw-semibold">-Rp {{ number_format($rekap['keluar'], 0, ',', '.') }}</td>
+                                    <td class="fw-semibold {{ $rekap['selisih'] >= 0 ? 'text-success' : 'text-danger' }}">
+                                        {{ $rekap['selisih'] >= 0 ? '+' : '-' }}Rp {{ number_format(abs($rekap['selisih']), 0, ',', '.') }}
+                                    </td>
+                                </tr>
+                            @empty
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted py-4">Belum ada data rekap kas.</td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
 
         <div class="container w-100 mt-5">
             <div class="card-table container rounded-4 p-5">

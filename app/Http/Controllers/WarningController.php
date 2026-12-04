@@ -33,7 +33,7 @@ class WarningController extends Controller
 
             return DataTables::eloquent($query)
                 ->addIndexColumn()
-                ->addColumn('username', fn ($row) => $row->user?->username ?? '-')
+                ->addColumn('username', fn ($row) => $row->user?->full_name ?? '-')
                 ->addColumn('jadwal', fn ($row) => ($row->jadwalPiket?->day ?? '-').' / '.($row->jadwalPiket?->jobdesk ?? '-'))
                 ->addColumn('periode', fn ($row) => $row->periode_minggu?->format('d-m-Y') ?? $row->tanggal_peringatan?->format('d-m-Y') ?? '-')
                 ->addColumn('status', fn ($row) => $row->status_peringatan)
@@ -41,10 +41,12 @@ class WarningController extends Controller
                     if ($row->status_peringatan === 'Belum Lunas') {
                         return '<form action="'.route('warning.read', $row->id).'" method="POST" class="d-inline">'
                             .csrf_field().method_field('PATCH')
-                            .'<button type="submit" class="btn btn-sm btn-success">Tandai Lunas</button></form>';
+                            // @csrf
+                            // @method('PATCH')
+                            .'<button type="submit" class="btn btn-sm btn-danger">Tandai Lunas</button></form>';
                     }
 
-                    return '<span class="badge bg-secondary">Lunas</span>';
+                    return '<span class="badge bg-secondary">Sudah Lunas</span>';
                 })
                 ->rawColumns(['action'])
                 ->toJson();
@@ -57,9 +59,9 @@ class WarningController extends Controller
             $baseQuery->whereHas('user', fn ($q) => $q->where('room_id', $roomId));
         }
 
-        $total = (clone $baseQuery)->count();
-        $belumLunas = (clone $baseQuery)->where('status_peringatan', 'Belum Lunas')->count();
-        $lunas = (clone $baseQuery)->where('status_peringatan', 'Lunas')->count();
+        $total = $baseQuery->count();
+        $belumLunas = $baseQuery->where('status_peringatan', 'Belum Lunas')->count();
+        $lunas = $baseQuery->where('status_peringatan', 'Lunas')->count();
 
         return view('warningLog', compact('total', 'belumLunas', 'lunas', 'isAdmin'));
     }

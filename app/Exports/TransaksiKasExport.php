@@ -59,7 +59,7 @@ class TransaksiKasExport implements FromCollection, WithColumnFormatting, WithCo
         return [
             $this->rowNumber,
             $item->created_at,
-            $item->user->username ?? '-',
+            $item->user?->full_name ?? '-',
             $item->note ?? '-',
             $item->jenis === 'masuk' ? (float) $item->nominal_masuk : null,
             $item->jenis === 'keluar' ? (float) $item->nominal_keluar : null,

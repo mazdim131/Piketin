@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\JadwalPiket;
+use App\Models\Jobdesk;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -29,7 +30,7 @@ class PiketScheduleController extends Controller
             return DataTables::eloquent($model)
                 ->addIndexColumn()
                 ->addColumn('username', function ($row) {
-                    return $row->user->username ?? '-';
+                    return $row->user?->full_name ?? '-';
                 })
                 ->addColumn('jobdesk', function ($row) {
                     return '<span class="badge-jobdesk">'.e($row->jobdesk).'</span>';
@@ -60,7 +61,7 @@ class PiketScheduleController extends Controller
                                 data-bs-toggle="modal" data-bs-target="#modalEditPiket"
                                 data-id="'.e($row->id).'"
                                 data-user-id="'.e($row->user?->id).'"
-                                data-username="'.e($row->user?->username ?? '-').'"
+                                data-username="'.e($row->user?->full_name ?? '-').'"
                                 data-day="'.e($row->day).'"
                                 data-jobdesk="'.e($row->jobdesk).'"
                                 data-update-url="'.$updateUrl.'">
@@ -84,10 +85,13 @@ class PiketScheduleController extends Controller
         $siswa = User::query()
             ->when($roomId, fn ($query) => $query->where('room_id', $roomId))
             ->where('role', 'siswa')
-            ->orderBy('username')
+            ->orderBy('firstName')
+            ->orderBy('lastName')
             ->get();
 
-        return view('schedulePiket.piket', compact('siswa'));
+        $jobdesks = Jobdesk::query()->orderBy('name')->get();
+
+        return view('schedulePiket.piket', compact('siswa', 'jobdesks'));
     }
 
     /**
@@ -103,7 +107,7 @@ class PiketScheduleController extends Controller
         $validated = $request->validate([
             'id_user' => ['required'],
             'day' => ['required', 'in:Senin,Selasa,Rabu,Kamis,Jumat'],
-            'jobdesk' => ['required', 'in:Menyapu,Mengepel,Lap Kaca'],
+            'jobdesk' => ['required', 'string', 'exists:ms_jobdesk,name'],
         ]);
 
         $siswa = User::findOrFail($validated['id_user']);
@@ -146,7 +150,7 @@ class PiketScheduleController extends Controller
         $validated = $request->validate([
             'id_user' => ['required'],
             'day' => ['required', 'in:Senin,Selasa,Rabu,Kamis,Jumat'],
-            'jobdesk' => ['required', 'in:Menyapu,Mengepel,Lap Kaca'],
+            'jobdesk' => ['required', 'string', 'exists:ms_jobdesk,name'],
         ]);
 
         $piketSchedule = JadwalPiket::findOrFail($id);
@@ -167,6 +171,21 @@ class PiketScheduleController extends Controller
         return redirect()
             ->route('piketSchedule.index')
             ->with('success', 'Jadwal piket berhasil diperbarui.');
+    }
+
+    public function storeJobdesk(Request $request)
+    {
+        abort_unless(Auth::user()?->role === 'admin', 403);
+
+        $validated = $request->validate([
+            'name' => ['required', 'string', 'max:255', 'unique:ms_jobdesk,name'],
+        ]);
+
+        Jobdesk::create($validated);
+
+        return redirect()
+            ->route('piketSchedule.index')
+            ->with('success', 'Jobdesk berhasil ditambahkan.');
     }
 
     /**
